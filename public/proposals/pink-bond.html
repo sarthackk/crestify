@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Crestify × The Pink Bond — Visual Identity &amp; Merchandise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:   #2A1620;
+  --black10: rgba(42,22,32,0.1);
+  --orange:  #D6457A;
+  --cream:   #FAF1F3;
+  --white:   #FFFFFF;
+  --tp:      #2A1620;
+  --ts:      #6E5A62;
+  --caramel: #BE3A6B;
+  --amber:   #E06E99;
+  --gold:    #F0A6C2;
+  --serif:   'Instrument Serif', Georgia, serif;
+  --sans:    'Inter', sans-serif;
+  --pad:     clamp(24px, 5vw, 56px);
+}
+body { font-family: var(--sans); background: var(--cream); color: var(--tp); font-size: 14px; line-height: 1.6; -webkit-print-color-adjust: exact; overflow-x: hidden; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.08s; } .reveal.d2 { transition-delay: 0.16s; } .reveal.d3 { transition-delay: 0.24s; } .reveal.d4 { transition-delay: 0.32s; } .reveal.d5 { transition-delay: 0.40s; }
+
+/* TICKER */
+.ticker-wrap { background: var(--black); overflow: hidden; white-space: nowrap; padding: 9px 0; }
+.ticker { display: inline-block; animation: tick 40s linear infinite; }
+.ticker span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,241,243,0.6); margin-right: 40px; }
+.ticker span.dot { color: var(--amber); }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* NAV */
+nav { display: flex; align-items: center; justify-content: space-between; padding: 16px var(--pad); background: rgba(250,241,243,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--black10); gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
+.nav-logo { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 19px; color: var(--tp); text-decoration: none; }
+.k-box { width: 28px; height: 28px; background: var(--black); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--sans); font-size: 13px; font-weight: 500; flex-shrink: 0; transition: background 0.2s; }
+.nav-logo:hover .k-box { background: var(--orange); }
+.nav-badge { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--black10); padding: 2px 7px; border-radius: 3px; color: var(--ts); }
+.nav-right { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ts); }
+.nav-right span { color: var(--orange); }
+
+/* HERO */
+.hero { padding: clamp(60px, 9vw, 96px) var(--pad) clamp(48px, 7vw, 72px); border-bottom: 1px solid var(--black10); position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(ellipse 60% 50% at 90% 20%, rgba(240,166,194,0.3) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 10% 80%, rgba(214,69,122,0.08) 0%, transparent 70%); }
+.hero > * { position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ts); margin-bottom: 32px; padding: 6px 14px; border: 1px solid var(--black10); border-radius: 40px; background: rgba(250,241,243,0.6); }
+.hero-eyebrow .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.85)} }
+.hero h1 { font-family: var(--serif); font-size: clamp(44px, 7vw, 86px); font-weight: 400; line-height: 0.98; letter-spacing: -0.02em; margin-bottom: 26px; }
+.hero h1 em { font-style: italic; color: var(--caramel); }
+.hero-sub { font-size: 15px; color: var(--ts); line-height: 1.85; max-width: 560px; margin-bottom: 50px; }
+.hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--black10); padding-top: 28px; }
+.hm { padding-right: 24px; }
+.hm-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin-bottom: 5px; }
+.hm-v { font-family: var(--serif); font-size: 24px; font-style: italic; }
+.hm-v.orange { color: var(--orange); } .hm-v.amber { color: var(--amber); }
+
+/* DARK BAR */
+.dark-bar { background: var(--black); padding: clamp(28px, 5vw, 44px) var(--pad); display: grid; grid-template-columns: repeat(4, 1fr); position: relative; overflow: hidden; }
+.dark-bar::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 120% at 80% 50%, rgba(240,166,194,0.18) 0%, transparent 70%); pointer-events: none; }
+.stat { position: relative; }
+.stat .sn { font-family: var(--serif); font-size: clamp(26px, 4.2vw, 42px); color: #fff; line-height: 1; margin-bottom: 6px; }
+.stat .sl { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.stat-accent .sn { color: var(--gold); }
+
+/* SECTIONS */
+.sec { padding: clamp(40px, 6vw, 64px) var(--pad); border-bottom: 1px solid var(--black10); }
+.sec-hd { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+.sec-num { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); }
+.sec-tag { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); border: 1px solid var(--black10); padding: 3px 9px; border-radius: 3px; }
+.sec-title { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 42px); font-weight: 400; line-height: 1.15; margin-bottom: 12px; }
+.sec-title em { font-style: italic; color: var(--caramel); }
+.sec-lead { font-size: 14px; color: var(--ts); max-width: 640px; line-height: 1.85; margin-bottom: 20px; }
+.sec-lead:last-child { margin-bottom: 0; }
+
+/* SERVICE BLOCKS */
+.svc-stack { display: flex; flex-direction: column; gap: 16px; }
+.svc { border: 1px solid var(--black10); border-radius: 10px; background: var(--cream); overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+.svc:hover { border-color: rgba(214,69,122,0.4); box-shadow: 0 14px 34px rgba(42,22,32,0.07); }
+.svc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: clamp(24px, 3vw, 34px) clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--black10); flex-wrap: wrap; }
+.svc-left { display: flex; gap: 16px; align-items: baseline; }
+.svc-n { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--caramel); line-height: 1; }
+.svc-title { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.05; }
+.svc-title small { display: block; font-family: var(--sans); font-size: 12px; color: var(--ts); margin-top: 6px; font-style: normal; max-width: 50ch; line-height: 1.6; }
+.svc-fee { flex-shrink: 0; text-align: right; }
+.svc-fee .fl { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ts); margin-bottom: 4px; }
+.svc-fee .fv { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--orange); line-height: 1; }
+.svc-fee .fv.inc { font-size: 22px; color: var(--caramel); }
+.svc-body { padding: clamp(22px, 3vw, 30px) clamp(24px, 3vw, 36px); }
+.svc-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+.svc-points div { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ts); line-height: 1.55; }
+.svc-points div span { color: var(--orange); flex-shrink: 0; }
+
+/* WORK GRID */
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.work-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--black10); border-radius: 6px; overflow: hidden; background: #fff; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.work-card:hover { border-color: rgba(214,69,122,0.4); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(42,22,32,0.09); }
+.work-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--black); }
+.work-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.work-card:hover .work-img img { transform: scale(1.03); }
+.work-meta { padding: 16px 18px; }
+.work-name { font-family: var(--serif); font-size: 19px; }
+.work-sector { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ts); margin-top: 3px; }
+.work-note { display: block; font-size: 11.5px; color: var(--caramel); margin-top: 9px; line-height: 1.5; }
+
+/* INVESTMENT (DARK) */
+.inv-section { background: var(--black); padding: clamp(40px, 6vw, 64px) var(--pad); position: relative; overflow: hidden; }
+.inv-section::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(240,166,194,0.16) 0%, transparent 60%); }
+.inv-section > * { position: relative; }
+.inv-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 10px; }
+.inv-heading { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 38px); color: #fff; margin-bottom: 8px; line-height: 1.1; }
+.inv-heading em { font-style: italic; color: var(--gold); }
+.inv-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 32px; max-width: 560px; line-height: 1.7; }
+.inc-list { max-width: 680px; margin-bottom: 30px; }
+.inc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.inc-row .il { font-size: 13.5px; color: rgba(255,255,255,0.78); }
+.inc-row .ia { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--gold); flex-shrink: 0; }
+.inc-row .ia.small { font-size: 13px; font-style: normal; font-family: var(--sans); color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1.5px; }
+.inc-row.total { border-bottom: none; border-top: 2px solid rgba(240,166,194,0.4); margin-top: 6px; padding-top: 20px; }
+.inc-row.total .il { font-family: var(--serif); font-size: 21px; color: #fff; }
+.inc-row.total .ia { font-size: clamp(30px, 5vw, 44px); }
+.bundle-badge { display: inline-block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; font-weight: 500; background: rgba(240,166,194,0.16); color: var(--gold); border: 1px solid rgba(240,166,194,0.4); margin-bottom: 16px; }
+
+/* PAYMENT CARDS */
+.pay-cards { display: flex; gap: 12px; flex-wrap: wrap; }
+.pay-card { flex: 1 1 220px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 5px; padding: 22px 26px; }
+.pay-card-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+.pay-card-amt { font-family: var(--serif); font-size: 28px; color: var(--gold); font-style: italic; margin-bottom: 4px; }
+.pay-card-note { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+.care-note { margin-top: 26px; font-size: 12.5px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 660px; }
+.care-note b { color: var(--gold); font-weight: 500; }
+
+/* TIMELINE */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-row { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--black10); align-items: start; }
+.tl-row:last-child { border-bottom: none; }
+.tl-week { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--caramel); font-weight: 500; padding-top: 3px; }
+.tl-name { font-family: var(--serif); font-size: 17px; margin-bottom: 4px; }
+.tl-desc { font-size: 12.5px; color: var(--ts); line-height: 1.7; }
+
+/* TERMS */
+.terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--black10); border: 1px solid var(--black10); }
+.tg { background: var(--cream); padding: 24px 28px; transition: background 0.15s; }
+.tg:hover { background: #fff; }
+.tg-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin-bottom: 8px; }
+.tg-v { font-family: var(--serif); font-size: 17px; }
+.notinc { margin-top: 22px; max-width: 760px; }
+.notinc-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin-bottom: 10px; }
+.notinc-t { font-size: 13px; color: var(--ts); line-height: 1.8; }
+.notinc-t b { color: var(--tp); font-weight: 500; }
+
+/* CTA */
+.cta-section { background: var(--black); padding: clamp(56px, 9vw, 96px) var(--pad); text-align: center; position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(240,166,194,0.14) 0%, transparent 70%); }
+.cta-section > * { position: relative; }
+.cta-eyebrow { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
+.cta-title { font-family: var(--serif); font-size: clamp(36px, 5vw, 60px); color: #fff; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 16px; }
+.cta-title em { font-style: italic; color: var(--gold); }
+.cta-sub { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 40px; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border-radius: 3px; text-decoration: none; transition: opacity 0.2s; font-weight: 500; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: rgba(255,255,255,0.6); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.btn-secondary:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+footer { padding: 28px var(--pad); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--black10); gap: 12px; flex-wrap: wrap; }
+footer .fl { font-size: 11px; color: var(--ts); }
+footer .fr { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ts); }
+
+@media (max-width: 639px) {
+  .hero-meta { grid-template-columns: 1fr; row-gap: 20px; }
+  .dark-bar { grid-template-columns: 1fr 1fr; gap: 24px 0; }
+  .svc-points { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  .terms-grid { grid-template-columns: 1fr; }
+  .tl-row { grid-template-columns: 104px 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Crestify</span><span class="dot">·</span>
+    <span>The Pink Bond</span><span class="dot">·</span>
+    <span>Visual Identity &amp; Merchandise</span><span class="dot">·</span>
+    <span>Logo &amp; Brand Identity</span><span class="dot">·</span>
+    <span>Digital Assets</span><span class="dot">·</span>
+    <span>Merch Design</span><span class="dot">·</span>
+    <span>₹61,000</span><span class="dot">·</span>
+    <span>Crestify</span><span class="dot">·</span>
+    <span>The Pink Bond</span><span class="dot">·</span>
+    <span>Visual Identity &amp; Merchandise</span><span class="dot">·</span>
+    <span>Logo &amp; Brand Identity</span><span class="dot">·</span>
+    <span>Digital Assets</span><span class="dot">·</span>
+    <span>Merch Design</span><span class="dot">·</span>
+    <span>₹61,000</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="https://crestify.co" class="nav-logo">
+    <div class="k-box">C</div>
+    Crestify
+  </a>
+  <span class="nav-badge">Proposal</span>
+  <div class="nav-right">Valid <span>30 days</span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow reveal">
+    <span class="pulse"></span>
+    Proposal · The Pink Bond · Visual Identity &amp; Merchandise
+  </div>
+  <h1 class="reveal d1">
+    A brand built on<br>
+    <em>connection.</em>
+  </h1>
+  <p class="hero-sub reveal d2">
+    The Pink Bond brings people affected by cancer together — to share experiences, build connections and find a sense of belonging. This proposal gives it a visual identity to match: warm, inclusive and recognisable, carried consistently across the app, the brand and merchandise that means something.
+  </p>
+  <div class="hero-meta reveal d3">
+    <div class="hm">
+      <div class="hm-l">Scope</div>
+      <div class="hm-v">Identity · Digital · Merch</div>
+    </div>
+    <div class="hm">
+      <div class="hm-l">Investment</div>
+      <div class="hm-v orange">₹61,000</div>
+    </div>
+    <div class="hm">
+      <div class="hm-l">Timeline</div>
+      <div class="hm-v amber">~3 Weeks</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="dark-bar">
+  <div class="stat reveal"><div class="sn">Logo</div><div class="sl">&amp; brand identity</div></div>
+  <div class="stat reveal d1"><div class="sn">Digital</div><div class="sl">App &amp; social assets</div></div>
+  <div class="stat reveal d2"><div class="sn">Merch</div><div class="sl">Tees, hoodie, tote &amp; more</div></div>
+  <div class="stat stat-accent reveal d3"><div class="sn">₹61k</div><div class="sl">All-in · guidelines included</div></div>
+</div>
+
+<!-- OBJECTIVE -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">00</span><span class="sec-tag">Project Objective</span></div>
+  <div class="sec-title reveal">An identity for <em>belonging.</em></div>
+  <p class="sec-lead reveal d1">
+    To develop a distinctive and meaningful visual identity for <b style="color:var(--tp);font-weight:500;">The Pink Bond</b> — a community-driven platform that brings people affected by cancer together to share experiences, build connections and find a sense of belonging.
+  </p>
+  <p class="sec-lead reveal d2">
+    The identity extends across the digital application, brand communication and merchandise — creating a consistent, recognisable brand experience wherever the community meets it.
+  </p>
+</section>
+
+<!-- SCOPE OF WORK -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">01</span><span class="sec-tag">Scope of Work</span></div>
+  <div class="sec-title reveal">Five pieces, <em>one identity.</em></div>
+  <p class="sec-lead reveal d1">Each with its own deliverables, delivered as one coherent brand.</p>
+
+  <div class="svc-stack">
+
+    <!-- 01 Logo -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">01</span>
+          <div><div class="svc-title">Logo Design &amp; Brand Identity<small>A meaningful and recognisable identity that reflects the values and purpose of The Pink Bond.</small></div></div>
+        </div>
+        <div class="svc-fee"><div class="fl">Professional fee</div><div class="fv">₹35,000</div></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Primary logo / wordmark</div>
+          <div><span>+</span>Secondary logo</div>
+          <div><span>+</span>Brand symbol / logomark</div>
+          <div><span>+</span>Alternate logo variations</div>
+          <div><span>+</span>Primary &amp; secondary colour palette</div>
+          <div><span>+</span>Primary &amp; secondary typography</div>
+          <div><span>+</span>Monochrome logo variations</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Visual Identity -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">02</span>
+          <div><div class="svc-title">Visual Identity &amp; Communication<small>A consistent visual language reflecting the warmth, inclusivity and personality of the community.</small></div></div>
+        </div>
+        <div class="svc-fee"><div class="fl">Professional fee</div><div class="fv">₹10,000</div></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Overall visual direction &amp; moodboard</div>
+          <div><span>+</span>Custom brand graphic elements (if any)</div>
+          <div><span>+</span>Signature brand pattern</div>
+          <div><span>+</span>Brand tagline exploration</div>
+          <div><span>+</span>Basic tone of communication</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Digital Brand Assets -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">03</span>
+          <div><div class="svc-title">Digital Brand Assets<small>Essential brand assets for the community's digital presence and application.</small></div></div>
+        </div>
+        <div class="svc-fee"><div class="fl">Professional fee</div><div class="fv">₹8,000</div></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Mobile application icon</div>
+          <div><span>+</span>Application splash screen design</div>
+          <div><span>+</span>Website favicon</div>
+          <div><span>+</span>Social media profile picture</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Merchandise -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">04</span>
+          <div><div class="svc-title">Merchandise Design<small>Merchandise that becomes a meaningful expression of connection, belonging and solidarity.</small></div></div>
+        </div>
+        <div class="svc-fee"><div class="fl">Professional fee</div><div class="fv">₹8,000</div></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Merchandise creative direction</div>
+          <div><span>+</span>Merchandise-specific copy &amp; phrases</div>
+          <div><span>+</span>T-shirt design — 2 designs</div>
+          <div><span>+</span>Hoodie / sweatshirt design — 1 design</div>
+          <div><span>+</span>Tote bag design — 1 design</div>
+          <div><span>+</span>Cap design — 1 design</div>
+          <div><span>+</span>Sticker set — up to 4 designs</div>
+          <div><span>+</span>Merchandise product mockups</div>
+          <div><span>+</span>Final production-ready artwork</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 Guidelines -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">05</span>
+          <div><div class="svc-title">Brand Guidelines &amp; Final Handover<small>A comprehensive reference to keep the brand consistent across all future applications.</small></div></div>
+        </div>
+        <div class="svc-fee"><div class="fl">Professional fee</div><div class="fv inc">Included</div></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Brand concept &amp; logo rationale</div>
+          <div><span>+</span>Logo usage guidelines</div>
+          <div><span>+</span>Colour codes — HEX, RGB &amp; CMYK</div>
+          <div><span>+</span>Typography guidelines</div>
+          <div><span>+</span>Final logo files — AI, SVG, PDF, PNG &amp; JPG</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">02</span><span class="sec-tag">Selected Work</span></div>
+  <div class="sec-title reveal">Brands we've <em>shaped.</em></div>
+  <p class="sec-lead reveal d1">Identity, design and brand systems for brands that live on how they look and feel.</p>
+  <div class="work-grid">
+    <a class="work-card reveal d1" href="https://commontime.in" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/commontime.png" alt="Common Time"></div>
+      <div class="work-meta"><div class="work-name">Common Time</div><div class="work-sector">Café · Brand &amp; Web</div><span class="work-note">Brand and site designed and built end to end.</span></div>
+    </a>
+    <a class="work-card reveal d2" href="https://crestify.co/kaart/nirakaar" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/nirakaar.png" alt="Nirakaar"></div>
+      <div class="work-meta"><div class="work-name">Nirakaar</div><div class="work-sector">Lifestyle · Content &amp; Brand</div><span class="work-note">Full content engine and brand presence.</span></div>
+    </a>
+    <a class="work-card reveal d3" href="https://giva.co" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/giva-store.png" alt="Giva"></div>
+      <div class="work-meta"><div class="work-name">Giva</div><div class="work-sector">Jewellery · D2C</div><span class="work-note">Design &amp; development across storefronts.</span></div>
+    </a>
+    <a class="work-card reveal d4" href="https://galli.co.in" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/galli.png" alt="Galli"></div>
+      <div class="work-meta"><div class="work-name">Galli</div><div class="work-sector">Streetwear · Custom Build</div><span class="work-note">Full custom build for a streetwear label.</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<div class="inv-section">
+  <div class="inv-label reveal">03 · Commercial Breakdown</div>
+  <div class="inv-heading reveal d1">One project fee.<br><em>Itemised.</em></div>
+  <p class="inv-sub reveal d2">Scope of work and professional fee, piece by piece. All amounts in Indian Rupees, taxes as applicable.</p>
+
+  <div class="inc-list reveal d1">
+    <div class="inc-row"><span class="il">Logo Design &amp; Brand Identity</span><span class="ia">₹35,000</span></div>
+    <div class="inc-row"><span class="il">Visual Identity &amp; Communication</span><span class="ia">₹10,000</span></div>
+    <div class="inc-row"><span class="il">Digital Brand Assets</span><span class="ia">₹8,000</span></div>
+    <div class="inc-row"><span class="il">Merchandise Design</span><span class="ia">₹8,000</span></div>
+    <div class="inc-row"><span class="il">Brand Guidelines &amp; Final Handover</span><span class="ia small">Included</span></div>
+    <div class="inc-row total"><span class="il">Total project fee</span><span class="ia">₹61,000</span></div>
+  </div>
+
+  <div class="bundle-badge reveal d1">Payment Schedule · 50 / 50</div>
+  <div class="pay-cards reveal d2">
+    <div class="pay-card"><div class="pay-card-label">50% · Advance</div><div class="pay-card-amt">₹30,500</div><div class="pay-card-note">To begin — <b style="color:var(--gold);">non-refundable</b></div></div>
+    <div class="pay-card"><div class="pay-card-label">50% · Pre-delivery</div><div class="pay-card-amt">₹30,500</div><div class="pay-card-note">Before final delivery &amp; handover</div></div>
+  </div>
+
+  <p class="care-note reveal d2">
+    Taxes as applicable. <b>The 50% advance is non-refundable.</b> Merchandise manufacturing and printing, and any additional designs or requirements beyond the approved scope, are billed separately — see exclusions below.
+  </p>
+</div>
+
+<!-- TIMELINE -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">04</span><span class="sec-tag">Timeline</span></div>
+  <div class="sec-title reveal">Delivered in <em>about three weeks.</em></div>
+  <p class="sec-lead reveal d1">From kick-off, with timely feedback and approvals at each stage.</p>
+  <div class="timeline">
+    <div class="tl-row reveal"><div class="tl-week">Week 1</div><div class="tl-body"><div class="tl-name">Discovery &amp; logo direction</div><div class="tl-desc">Brand discovery, creative direction and the first logo concepts — then logo, symbol, colour palette and typography locked.</div></div></div>
+    <div class="tl-row reveal d1"><div class="tl-week">Week 2</div><div class="tl-body"><div class="tl-name">Visual language &amp; digital assets</div><div class="tl-desc">Visual direction and moodboard, brand pattern, tagline and tone; plus the app icon, splash screen, favicon and social profile assets.</div></div></div>
+    <div class="tl-row reveal d2"><div class="tl-week">Week 3</div><div class="tl-body"><div class="tl-name">Merchandise &amp; handover</div><div class="tl-desc">Merchandise creative direction, all designs and mockups, production-ready artwork — then the brand guidelines and final file handover.</div></div></div>
+  </div>
+  <p class="sec-lead reveal d3" style="margin-top:24px;">Timeline runs from receipt of the advance. Two rounds of revision are included per stage.</p>
+</section>
+
+<!-- TERMS & EXCLUSIONS -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">05</span><span class="sec-tag">Terms &amp; Scope Exclusions</span></div>
+  <div class="sec-title reveal">Clear <em>boundaries.</em></div>
+  <div class="terms-grid reveal d1">
+    <div class="tg"><div class="tg-l">Pricing</div><div class="tg-v">Fixed — ₹61,000</div></div>
+    <div class="tg"><div class="tg-l">Currency</div><div class="tg-v">INR, taxes as applicable</div></div>
+    <div class="tg"><div class="tg-l">Timeline</div><div class="tg-v">~3 weeks from advance</div></div>
+    <div class="tg"><div class="tg-l">Revisions</div><div class="tg-v">Two rounds per stage</div></div>
+    <div class="tg"><div class="tg-l">Ownership</div><div class="tg-v">Final files to The Pink Bond on full payment</div></div>
+    <div class="tg"><div class="tg-l">Advance</div><div class="tg-v">50% advance is non-refundable</div></div>
+  </div>
+  <div class="notinc reveal d2">
+    <div class="notinc-l">Scope exclusions</div>
+    <div class="notinc-t">
+      Application and website UI/UX design. Website and application development. Social media management and recurring content creation. Merchandise manufacturing and printing. Additional merchandise designs beyond the agreed scope. <b>Any additional requirements outside the approved scope will be quoted separately.</b>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-eyebrow reveal">Ready to start?</div>
+  <div class="cta-title reveal d1">Let's give <em>The Pink Bond</em><br>its face.</div>
+  <p class="cta-sub reveal d2">Confirm the scope and the advance, and we'll begin brand discovery this week.</p>
+  <div class="cta-btns reveal d3">
+    <a href="https://crestify.co/contact" class="btn-primary">Send a message →</a>
+    <a href="https://wa.me/919820611285" class="btn-secondary">WhatsApp us</a>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">Crestify · crestify.co · Proposal for The Pink Bond</span>
+  <span class="fr">Valid 30 days · Confidential</span>
+</footer>
+
+<script>
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
