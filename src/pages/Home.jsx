@@ -775,6 +775,13 @@ const FOUNDERS = [
     photo: '/aditya-pati.jpg',
     socials: [],
   },
+  {
+    name: 'Amit Bhatia', role: 'Head of Design — Branding & Visual Identity', initials: 'AB',
+    bio: 'Amit leads design at Crestify — shaping how our brands look, feel, and hold together. From logos and identity systems to the visual language that carries across every touchpoint, he turns strategy into a look that is distinctive, consistent, and unmistakably the brand.',
+    bio2: null,
+    photo: '/amit-bhatia.jpg',
+    socials: [],
+  },
 ];
 
 function Founders() {
