@@ -61,6 +61,7 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .hm-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin-bottom: 5px; }
 .hm-v { font-family: var(--serif); font-size: 24px; font-style: italic; }
 .hm-v.orange { color: var(--orange); } .hm-v.amber { color: var(--amber); }
+.hm-v .was { text-decoration: line-through; text-decoration-color: rgba(114,98,86,0.7); color: var(--ts); font-size: 18px; margin-right: 4px; }
 
 /* DARK BAR */
 .dark-bar { background: var(--black); padding: clamp(28px, 5vw, 44px) var(--pad); display: grid; grid-template-columns: repeat(4, 1fr); position: relative; overflow: hidden; }
@@ -161,7 +162,13 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .notinc-t { font-size: 13px; color: var(--ts); line-height: 1.8; }
 .notinc-t b { color: var(--tp); font-weight: 500; }
 
-/* NEXT WE OFFER — EATOPS */
+/* NEXT WE OFFER — EATOPS (highlighted band) */
+.eat-section { position: relative; background:
+    radial-gradient(ellipse 50% 70% at 92% 10%, rgba(208,138,61,0.16) 0%, transparent 60%),
+    linear-gradient(180deg, #FBF4E8 0%, #F4E7D1 100%);
+  border-top: 2px solid var(--orange); overflow: hidden; }
+.eat-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--orange), var(--gold), var(--caramel)); }
+.eat-section .sec-tag { border-color: rgba(191,106,42,0.4); color: var(--caramel); background: rgba(191,106,42,0.06); }
 .eat-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .eat-logo { font-family: var(--serif); font-size: 26px; color: var(--caramel); }
 .eat-pill { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(191,106,42,0.4); background: rgba(191,106,42,0.08); padding: 3px 9px; border-radius: 40px; }
@@ -254,7 +261,7 @@ footer .fr { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; 
     </div>
     <div class="hm">
       <div class="hm-l">Investment</div>
-      <div class="hm-v orange">₹58,000</div>
+      <div class="hm-v orange"><span class="was">₹64,000</span> ₹58,000</div>
     </div>
     <div class="hm">
       <div class="hm-l">Timeline</div>
@@ -550,7 +557,7 @@ footer .fr { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; 
 </section>
 
 <!-- NEXT WE OFFER — EATOPS -->
-<section class="sec">
+<section class="sec eat-section">
   <div class="sec-hd"><span class="sec-num">06</span><span class="sec-tag">Next, We Offer</span></div>
   <div class="eat-top reveal">
     <span class="eat-logo">Eatops</span>
