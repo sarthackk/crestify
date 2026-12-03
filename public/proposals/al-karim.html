@@ -179,6 +179,15 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .eat-card .ec-d { font-size: 12.5px; color: var(--ts); line-height: 1.65; }
 .eat-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 30px; background: var(--orange); color: #fff; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 13px 26px; border-radius: 3px; text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
 .eat-link:hover { opacity: 0.88; }
+.eat-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 30px; border: 1px solid rgba(191,106,42,0.25); border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.5); }
+.eat-stat { padding: 22px 24px; border-right: 1px solid rgba(191,106,42,0.18); }
+.eat-stat:last-child { border-right: none; }
+.eat-stat .es-n { font-family: var(--serif); font-size: clamp(24px, 3.4vw, 34px); color: var(--caramel); line-height: 1; margin-bottom: 6px; }
+.eat-stat .es-l { font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ts); line-height: 1.4; }
+.eat-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.eat-tag { font-size: 11.5px; color: var(--caramel); background: rgba(255,255,255,0.7); border: 1px solid rgba(191,106,42,0.3); border-radius: 40px; padding: 7px 14px; }
+.eat-tags-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin: 34px 0 2px; }
+@media (max-width: 639px) { .eat-stats { grid-template-columns: 1fr 1fr; } .eat-stat:nth-child(2) { border-right: none; } .eat-stat:nth-child(1), .eat-stat:nth-child(2) { border-bottom: 1px solid rgba(191,106,42,0.18); } }
 
 /* CTA */
 .cta-section { background: var(--black); padding: clamp(56px, 9vw, 96px) var(--pad); text-align: center; position: relative; overflow: hidden; }
@@ -567,12 +576,36 @@ footer .fr { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; 
   <p class="sec-lead reveal d1">
     Once the brand is in place, Eatops puts it to work day to day — our café &amp; restaurant ERP, automation and loyalty platform, built for new restaurants. One system for orders, the kitchen, and keeping guests coming back.
   </p>
-  <div class="eat-grid">
-    <div class="eat-card reveal d1"><div class="ec-n">Orders &amp; Billing</div><div class="ec-d">Live dine-in, takeaway and online orders with fast billing — tables, KOTs and settlements in one flow.</div></div>
-    <div class="eat-card reveal d2"><div class="ec-n">Kitchen Operations</div><div class="ec-d">A real-time kitchen display and ticketing system, so the counter and the kitchen stay in sync through the rush.</div></div>
-    <div class="eat-card reveal d3"><div class="ec-n">Guest Loyalty</div><div class="ec-d">Points, rewards and offers that bring guests back — tied to the Al Karim brand and running automatically.</div></div>
-    <div class="eat-card reveal d4"><div class="ec-n">Automation &amp; Insights</div><div class="ec-d">Menu, inventory and reporting in one place, with sales and footfall insights to guide what comes next.</div></div>
+  <div class="eat-stats reveal d1">
+    <div class="eat-stat"><div class="es-n">1</div><div class="es-l">System for the<br>whole floor</div></div>
+    <div class="eat-stat"><div class="es-n">QR</div><div class="es-l">Dine-in menu<br>&amp; ordering</div></div>
+    <div class="eat-stat"><div class="es-n">24/7</div><div class="es-l">Live sales<br>&amp; reports</div></div>
+    <div class="eat-stat"><div class="es-n">0</div><div class="es-l">Extra tools<br>to juggle</div></div>
   </div>
+
+  <div class="eat-grid">
+    <div class="eat-card reveal d1"><div class="ec-n">Orders &amp; Billing</div><div class="ec-d">Live dine-in, takeaway and online orders with fast billing — tables, KOTs, splits and settlements in one flow.</div></div>
+    <div class="eat-card reveal d2"><div class="ec-n">Kitchen Operations</div><div class="ec-d">A real-time kitchen display and ticketing system, so the counter and the kitchen stay in sync through the rush.</div></div>
+    <div class="eat-card reveal d3"><div class="ec-n">QR &amp; Digital Menu</div><div class="ec-d">Scan-to-order menus at the table and online, updated instantly — the same menu we design, live for guests.</div></div>
+    <div class="eat-card reveal d4"><div class="ec-n">Guest Loyalty &amp; CRM</div><div class="ec-d">Points, rewards and a guest database that bring diners back — tied to the Al Karim brand, running automatically.</div></div>
+    <div class="eat-card reveal d1"><div class="ec-n">Menu &amp; Inventory</div><div class="ec-d">Manage items, pricing, recipes and stock in one place, with low-stock alerts and wastage control.</div></div>
+    <div class="eat-card reveal d2"><div class="ec-n">Offers &amp; Marketing</div><div class="ec-d">Run coupons, combos and happy-hour offers, plus WhatsApp and SMS campaigns to your own guest list.</div></div>
+    <div class="eat-card reveal d3"><div class="ec-n">Reports &amp; Insights</div><div class="ec-d">Daily sales, best-sellers, peak hours and footfall trends — the numbers you need to decide what comes next.</div></div>
+    <div class="eat-card reveal d4"><div class="ec-n">Staff &amp; Multi-outlet</div><div class="ec-d">Role-based access, staff logins and the room to grow — add a second outlet without changing systems.</div></div>
+  </div>
+
+  <div class="eat-tags-l reveal">Also includes</div>
+  <div class="eat-tags reveal d1">
+    <span class="eat-tag">Table management</span>
+    <span class="eat-tag">KOT printing</span>
+    <span class="eat-tag">Online order integrations</span>
+    <span class="eat-tag">Feedback capture</span>
+    <span class="eat-tag">Digital receipts</span>
+    <span class="eat-tag">GST-ready billing</span>
+    <span class="eat-tag">Day-close reports</span>
+    <span class="eat-tag">Vendor &amp; purchase</span>
+  </div>
+
   <a href="https://eatops.co" target="_blank" rel="noopener" class="eat-link reveal d2">Explore Eatops →</a>
 </section>
 
