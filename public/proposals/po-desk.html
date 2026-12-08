@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Crestify — AI Purchase-Order &amp; Inventory Dashboard on Marg</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:   #0E201B;
+  --black10: rgba(14,32,27,0.1);
+  --orange:  #0E9F6E;
+  --cream:   #F2F7F4;
+  --white:   #FFFFFF;
+  --tp:      #0E201B;
+  --ts:      #5C6B64;
+  --caramel: #0B7A54;
+  --amber:   #19B37D;
+  --gold:    #6FE3B4;
+  --serif:   'Instrument Serif', Georgia, serif;
+  --sans:    'Inter', sans-serif;
+  --pad:     clamp(24px, 5vw, 56px);
+}
+body { font-family: var(--sans); background: var(--cream); color: var(--tp); font-size: 14px; line-height: 1.6; -webkit-print-color-adjust: exact; overflow-x: hidden; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.08s; } .reveal.d2 { transition-delay: 0.16s; } .reveal.d3 { transition-delay: 0.24s; } .reveal.d4 { transition-delay: 0.32s; } .reveal.d5 { transition-delay: 0.40s; }
+
+/* TICKER */
+.ticker-wrap { background: var(--black); overflow: hidden; white-space: nowrap; padding: 9px 0; }
+.ticker { display: inline-block; animation: tick 44s linear infinite; }
+.ticker span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(242,247,244,0.6); margin-right: 40px; }
+.ticker span.dot { color: var(--amber); }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* NAV */
+nav { display: flex; align-items: center; justify-content: space-between; padding: 16px var(--pad); background: rgba(242,247,244,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--black10); gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
+.nav-logo { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 19px; color: var(--tp); text-decoration: none; }
+.k-box { width: 28px; height: 28px; background: var(--black); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--sans); font-size: 13px; font-weight: 500; flex-shrink: 0; transition: background 0.2s; }
+.nav-logo:hover .k-box { background: var(--orange); }
+.nav-badge { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--black10); padding: 2px 7px; border-radius: 3px; color: var(--ts); }
+.nav-right { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ts); }
+.nav-right span { color: var(--orange); }
+
+/* HERO */
+.hero { padding: clamp(60px, 9vw, 96px) var(--pad) clamp(48px, 7vw, 72px); border-bottom: 1px solid var(--black10); position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(ellipse 60% 50% at 90% 20%, rgba(111,227,180,0.3) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 10% 80%, rgba(14,159,110,0.08) 0%, transparent 70%); }
+.hero > * { position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ts); margin-bottom: 32px; padding: 6px 14px; border: 1px solid var(--black10); border-radius: 40px; background: rgba(242,247,244,0.6); }
+.hero-eyebrow .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.85)} }
+.hero h1 { font-family: var(--serif); font-size: clamp(44px, 7vw, 86px); font-weight: 400; line-height: 0.98; letter-spacing: -0.02em; margin-bottom: 26px; }
+.hero h1 em { font-style: italic; color: var(--caramel); }
+.hero-sub { font-size: 15px; color: var(--ts); line-height: 1.85; max-width: 600px; margin-bottom: 36px; }
+.hero-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 13px 24px; border-radius: 4px; text-decoration: none; font-weight: 500; margin-bottom: 50px; transition: opacity 0.2s, transform 0.2s; }
+.hero-cta:hover { opacity: 0.9; transform: translateY(-2px); }
+.hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--black10); padding-top: 28px; gap: 20px 0; }
+.hm { padding-right: 24px; }
+.hm-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin-bottom: 5px; }
+.hm-v { font-family: var(--serif); font-size: 24px; font-style: italic; }
+.hm-v.orange { color: var(--orange); } .hm-v.amber { color: var(--amber); }
+
+/* DARK BAR */
+.dark-bar { background: var(--black); padding: clamp(28px, 5vw, 44px) var(--pad); display: grid; grid-template-columns: repeat(4, 1fr); position: relative; overflow: hidden; }
+.dark-bar::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 120% at 80% 50%, rgba(111,227,180,0.2) 0%, transparent 70%); pointer-events: none; }
+.stat { position: relative; }
+.stat .sn { font-family: var(--serif); font-size: clamp(22px, 3.6vw, 36px); color: #fff; line-height: 1; margin-bottom: 6px; }
+.stat .sl { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.stat-accent .sn { color: var(--gold); }
+
+/* SECTIONS */
+.sec { padding: clamp(40px, 6vw, 64px) var(--pad); border-bottom: 1px solid var(--black10); }
+.sec-hd { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+.sec-num { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); }
+.sec-tag { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); border: 1px solid var(--black10); padding: 3px 9px; border-radius: 3px; }
+.sec-title { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 42px); font-weight: 400; line-height: 1.15; margin-bottom: 12px; }
+.sec-title em { font-style: italic; color: var(--caramel); }
+.sec-lead { font-size: 14px; color: var(--ts); max-width: 680px; line-height: 1.85; margin-bottom: 20px; }
+.sec-lead:last-child { margin-bottom: 0; }
+
+/* SERVICE / MODULE BLOCKS */
+.svc-stack { display: flex; flex-direction: column; gap: 16px; }
+.svc { border: 1px solid var(--black10); border-radius: 10px; background: var(--cream); overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+.svc:hover { border-color: rgba(14,159,110,0.4); box-shadow: 0 14px 34px rgba(14,32,27,0.07); }
+.svc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: clamp(24px, 3vw, 34px) clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--black10); flex-wrap: wrap; }
+.svc-left { display: flex; gap: 16px; align-items: baseline; }
+.svc-n { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--caramel); line-height: 1; }
+.svc-title { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.05; }
+.svc-title small { display: block; font-family: var(--sans); font-size: 12px; color: var(--ts); margin-top: 6px; font-style: normal; max-width: 54ch; line-height: 1.6; }
+.svc-tagpill { flex-shrink: 0; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--caramel); border: 1px solid rgba(14,159,110,0.35); background: rgba(14,159,110,0.07); padding: 5px 11px; border-radius: 40px; }
+.svc-body { padding: clamp(22px, 3vw, 30px) clamp(24px, 3vw, 36px); }
+.svc-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+.svc-points div { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ts); line-height: 1.55; }
+.svc-points div span { color: var(--orange); flex-shrink: 0; }
+
+/* WORK GRID */
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.work-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--black10); border-radius: 6px; overflow: hidden; background: #fff; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.work-card:hover { border-color: rgba(14,159,110,0.4); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(14,32,27,0.1); }
+.work-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--black); }
+.work-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.work-card:hover .work-img img { transform: scale(1.03); }
+.work-meta { padding: 16px 18px; }
+.work-name { font-family: var(--serif); font-size: 19px; }
+.work-sector { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ts); margin-top: 3px; }
+.work-note { display: block; font-size: 11.5px; color: var(--caramel); margin-top: 9px; line-height: 1.5; }
+
+/* INVESTMENT (DARK) */
+.inv-section { background: var(--black); padding: clamp(40px, 6vw, 64px) var(--pad); position: relative; overflow: hidden; }
+.inv-section::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(111,227,180,0.16) 0%, transparent 60%); }
+.inv-section > * { position: relative; }
+.inv-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 10px; }
+.inv-heading { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 38px); color: #fff; margin-bottom: 8px; line-height: 1.1; }
+.inv-heading em { font-style: italic; color: var(--gold); }
+.inv-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 32px; max-width: 600px; line-height: 1.7; }
+.fee-box { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; max-width: 700px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 30px; }
+.fee-box .fb-l { font-family: var(--serif); font-size: 21px; color: #fff; }
+.fee-box .fb-l small { display: block; font-family: var(--sans); font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+.fee-box .fb-v { font-family: var(--serif); font-style: italic; font-size: clamp(38px, 6vw, 56px); color: var(--gold); line-height: 1; }
+.inc-list { max-width: 700px; margin-bottom: 30px; }
+.inc-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.5px; color: rgba(255,255,255,0.78); }
+.inc-row span.ck { color: var(--gold); flex-shrink: 0; font-size: 15px; }
+.bundle-badge { display: inline-block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; font-weight: 500; background: rgba(111,227,180,0.16); color: var(--gold); border: 1px solid rgba(111,227,180,0.4); margin-bottom: 16px; }
+
+/* PAYMENT CARDS */
+.pay-cards { display: flex; gap: 12px; flex-wrap: wrap; }
+.pay-card { flex: 1 1 220px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 5px; padding: 22px 26px; }
+.pay-card-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+.pay-card-amt { font-family: var(--serif); font-size: 28px; color: var(--gold); font-style: italic; margin-bottom: 4px; }
+.pay-card-note { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+.care-note { margin-top: 26px; font-size: 12.5px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 680px; }
+.care-note b { color: var(--gold); font-weight: 500; }
+
+/* TIMELINE */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-row { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--black10); align-items: start; }
+.tl-row:last-child { border-bottom: none; }
+.tl-week { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--caramel); font-weight: 500; padding-top: 3px; }
+.tl-name { font-family: var(--serif); font-size: 17px; margin-bottom: 4px; }
+.tl-desc { font-size: 12.5px; color: var(--ts); line-height: 1.7; }
+
+/* TERMS */
+.terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--black10); border: 1px solid var(--black10); }
+.tg { background: var(--cream); padding: 24px 28px; transition: background 0.15s; }
+.tg:hover { background: #fff; }
+.tg-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin-bottom: 8px; }
+.tg-v { font-family: var(--serif); font-size: 17px; }
+.notinc { margin-top: 22px; max-width: 800px; }
+.notinc-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin-bottom: 10px; }
+.notinc-t { font-size: 13px; color: var(--ts); line-height: 1.8; }
+.notinc-t b { color: var(--tp); font-weight: 500; }
+
+/* CTA */
+.cta-section { background: var(--black); padding: clamp(56px, 9vw, 96px) var(--pad); text-align: center; position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(111,227,180,0.14) 0%, transparent 70%); }
+.cta-section > * { position: relative; }
+.cta-eyebrow { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
+.cta-title { font-family: var(--serif); font-size: clamp(36px, 5vw, 60px); color: #fff; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 16px; }
+.cta-title em { font-style: italic; color: var(--gold); }
+.cta-sub { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 40px; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border-radius: 3px; text-decoration: none; transition: opacity 0.2s; font-weight: 500; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: rgba(255,255,255,0.6); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.btn-secondary:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+footer { padding: 28px var(--pad); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--black10); gap: 12px; flex-wrap: wrap; }
+footer .fl { font-size: 11px; color: var(--ts); }
+footer .fr { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ts); }
+
+@media (max-width: 639px) {
+  .hero-meta { grid-template-columns: 1fr; row-gap: 20px; }
+  .dark-bar { grid-template-columns: 1fr 1fr; gap: 24px 0; }
+  .svc-points { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  .terms-grid { grid-template-columns: 1fr; }
+  .tl-row { grid-template-columns: 104px 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Crestify</span><span class="dot">·</span>
+    <span>PO Desk</span><span class="dot">·</span>
+    <span>AI Purchase-Order &amp; Inventory Dashboard</span><span class="dot">·</span>
+    <span>Built on Marg</span><span class="dot">·</span>
+    <span>Reorder Engine</span><span class="dot">·</span>
+    <span>AI Invoice Reader</span><span class="dot">·</span>
+    <span>₹60,000</span><span class="dot">·</span>
+    <span>Crestify</span><span class="dot">·</span>
+    <span>PO Desk</span><span class="dot">·</span>
+    <span>AI Purchase-Order &amp; Inventory Dashboard</span><span class="dot">·</span>
+    <span>Built on Marg</span><span class="dot">·</span>
+    <span>Reorder Engine</span><span class="dot">·</span>
+    <span>AI Invoice Reader</span><span class="dot">·</span>
+    <span>₹60,000</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="https://crestify.co" class="nav-logo">
+    <div class="k-box">C</div>
+    Crestify
+  </a>
+  <span class="nav-badge">Proposal</span>
+  <div class="nav-right">Valid <span>30 days</span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow reveal">
+    <span class="pulse"></span>
+    Proposal · AI Purchase-Order &amp; Inventory Dashboard · Built on Marg
+  </div>
+  <h1 class="reveal d1">
+    Know exactly<br>
+    <em>what to buy.</em>
+  </h1>
+  <p class="hero-sub reveal d2">
+    An AI dashboard that sits on top of your existing Marg software and turns its stock and sales data into clear purchasing decisions — what's running out, how much to order, from which supplier, and whether the invoice that arrives matches what you ordered. A working prototype is already live.
+  </p>
+  <a href="https://pharmacy-po-desk.vercel.app/" target="_blank" rel="noopener" class="hero-cta reveal d2">▶ View the live prototype</a>
+  <div class="hero-meta reveal d3">
+    <div class="hm">
+      <div class="hm-l">Scope</div>
+      <div class="hm-v">AI Dashboard · on Marg</div>
+    </div>
+    <div class="hm">
+      <div class="hm-l">Investment</div>
+      <div class="hm-v orange">₹60,000</div>
+    </div>
+    <div class="hm">
+      <div class="hm-l">Timeline</div>
+      <div class="hm-v amber">40 Days</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="dark-bar">
+  <div class="stat reveal"><div class="sn">On Marg</div><div class="sl">Reads your<br>existing data</div></div>
+  <div class="stat reveal d1"><div class="sn">AI</div><div class="sl">Reorder engine<br>&amp; forecasting</div></div>
+  <div class="stat reveal d2"><div class="sn">OCR</div><div class="sl">Reads supplier<br>invoices</div></div>
+  <div class="stat stat-accent reveal d3"><div class="sn">40 days</div><div class="sl">Design, build<br>&amp; handover</div></div>
+</div>
+
+<!-- OBJECTIVE -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">00</span><span class="sec-tag">The Objective</span></div>
+  <div class="sec-title reveal">Your Marg data, turned into <em>decisions.</em></div>
+  <p class="sec-lead reveal d1">
+    Your store already runs on <b style="color:var(--tp);font-weight:500;">Marg</b> — it holds the stock and the sales. What it doesn't do is tell you, at a glance, what to purchase and when. That decision is still made by memory and gut feel, which means money sitting in dead stock, fast-movers running out between deliveries, and invoices that quietly don't match the order.
+  </p>
+  <p class="sec-lead reveal d2">
+    This project builds an <b style="color:var(--tp);font-weight:500;">AI purchase-order &amp; inventory dashboard</b> on top of Marg. It reads your existing data, forecasts demand from real sales velocity, tells you exactly what to reorder and from whom, drafts the purchase orders, and uses AI to read the supplier's invoice back against the order. The prototype — already live — shows the full flow end to end.
+  </p>
+</section>
+
+<!-- SCOPE OF WORK -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">01</span><span class="sec-tag">Scope of Work</span></div>
+  <div class="sec-title reveal">Six modules, <em>one desk.</em></div>
+  <p class="sec-lead reveal d1">Everything below is built, tested on your real Marg data, and handed over inside the project.</p>
+
+  <div class="svc-stack">
+
+    <!-- 01 Marg Integration -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">01</span>
+          <div><div class="svc-title">Marg Data Integration &amp; Import<small>The bridge that pulls your stock and sales out of Marg and into the dashboard.</small></div></div>
+        </div>
+        <span class="svc-tagpill">Foundation</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Read Marg's Corporate EDE API response (with decryption key)</div>
+          <div><span>+</span>Import item-wise sales register &amp; batch-wise stock report</div>
+          <div><span>+</span>Optional purchase-register import</div>
+          <div><span>+</span>Excel / CSV upload with flexible header mapping</div>
+          <div><span>+</span>Data clean-up, de-duplication &amp; validation</div>
+          <div><span>+</span>Import preview before anything is saved</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Dashboard -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">02</span>
+          <div><div class="svc-title">Inventory &amp; Sales Dashboard<small>The at-a-glance overview of the whole store's health.</small></div></div>
+        </div>
+        <span class="svc-tagpill">Overview</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Stock value at cost &amp; sales trend (daily, 28-day)</div>
+          <div><span>+</span>What runs out before the next delivery</div>
+          <div><span>+</span>Stock health: reorder, OK, overstocked, no-sales</div>
+          <div><span>+</span>Expiring-soon value &amp; dead-stock value</div>
+          <div><span>+</span>Best sellers with per-day &amp; week-on-week trend</div>
+          <div><span>+</span>Reorder value by supplier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Reorder Engine -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">03</span>
+          <div><div class="svc-title">AI Reorder Engine<small>The core intelligence — demand forecasting that says exactly how much to order.</small></div></div>
+        </div>
+        <span class="svc-tagpill">AI core</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Demand forecast from real sales velocity</div>
+          <div><span>+</span>Reorder quantities from lead time, review gap &amp; cover</div>
+          <div><span>+</span>Safety-stock levels: lean, standard or cautious</div>
+          <div><span>+</span>Plain-English "why" on every suggestion</div>
+          <div><span>+</span>Grouped by supplier, with trend &amp; days-left flags</div>
+          <div><span>+</span>Filters: to-reorder, low stock, expiring, dead stock</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Purchase Orders -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">04</span>
+          <div><div class="svc-title">Purchase Order Management<small>From suggestion to a sent, tracked order — supplier by supplier.</small></div></div>
+        </div>
+        <span class="svc-tagpill">Workflow</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Create POs from the reorder list, grouped by supplier</div>
+          <div><span>+</span>Editable quantities &amp; rates before sending</div>
+          <div><span>+</span>Send to supplier over WhatsApp</div>
+          <div><span>+</span>Track open orders &amp; awaiting-delivery value</div>
+          <div><span>+</span>Minimum-order warnings per supplier</div>
+          <div><span>+</span>Downloadable order list</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 AI Invoice Reader -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">05</span>
+          <div><div class="svc-title">AI Invoice Reader<small>Photograph the supplier's invoice; AI reads it and checks it against the order.</small></div></div>
+        </div>
+        <span class="svc-tagpill">AI · OCR</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Reads each line: batch, expiry, qty, free, rate, MRP, GST</div>
+          <div><span>+</span>Matches printed names to your item list</div>
+          <div><span>+</span>Flags anything unclear for your review</div>
+          <div><span>+</span>Checks vs PO: short supply, extras, rate hikes, short expiry</div>
+          <div><span>+</span>Accept to update stock &amp; close the PO</div>
+          <div><span>+</span>Export CSV to post the purchase back into Marg</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 Settings + Deploy -->
+    <div class="svc reveal d1">
+      <div class="svc-top">
+        <div class="svc-left">
+          <span class="svc-n">06</span>
+          <div><div class="svc-title">Controls, Deployment &amp; Handover<small>Tuned to how your store actually buys, then shipped and taught.</small></div></div>
+        </div>
+        <span class="svc-tagpill">Ship</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-points">
+          <div><span>+</span>Store settings: lead time, review gap, cover, safety stock</div>
+          <div><span>+</span>Per-supplier lead days, minimum order &amp; WhatsApp</div>
+          <div><span>+</span>Testing on your real Marg exports</div>
+          <div><span>+</span>Deployment to a secure, private URL</div>
+          <div><span>+</span>Walkthrough &amp; training for your team</div>
+          <div><span>+</span>30 days of post-launch support</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">02</span><span class="sec-tag">Selected Work</span></div>
+  <div class="sec-title reveal">We build <em>operational software.</em></div>
+  <p class="sec-lead reveal d1">AI products and business tools that run real operations — not just screens, but systems people use daily.</p>
+  <div class="work-grid">
+    <a class="work-card reveal d1" href="https://eatops.co" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/eatops.png" alt="Eatops"></div>
+      <div class="work-meta"><div class="work-name">Eatops</div><div class="work-sector">Café ERP · Product</div><span class="work-note">Orders, kitchen, inventory &amp; loyalty in one system.</span></div>
+    </a>
+    <a class="work-card reveal d2" href="https://crestify.co/work/pms-asset-builder" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/pms/dashboard.png" alt="PMS Asset Builder"></div>
+      <div class="work-meta"><div class="work-name">PMS Asset Builder</div><div class="work-sector">AI Pipeline · Dashboard</div><span class="work-note">A four-step AI pipeline inside a working dashboard.</span></div>
+    </a>
+    <a class="work-card reveal d3" href="https://mockzy.app" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/mockzy.png" alt="Mockzy"></div>
+      <div class="work-meta"><div class="work-name">Mockzy</div><div class="work-sector">AI Creative Studio</div><span class="work-note">AI product turning photos into ad-grade creative.</span></div>
+    </a>
+    <a class="work-card reveal d4" href="https://giva.co" target="_blank" rel="noopener">
+      <div class="work-img"><img src="/giva-store.png" alt="Giva"></div>
+      <div class="work-meta"><div class="work-name">Giva</div><div class="work-sector">Jewellery · D2C</div><span class="work-note">Design &amp; development across storefronts.</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<div class="inv-section">
+  <div class="inv-label reveal">03 · Commercial</div>
+  <div class="inv-heading reveal d1">One fixed project fee.<br><em>Everything above, built.</em></div>
+  <p class="inv-sub reveal d2">A single, all-in fee for the complete build — all six modules, tested on your Marg data and handed over. All amounts in Indian Rupees, taxes as applicable.</p>
+
+  <div class="fee-box reveal d1">
+    <div class="fb-l">AI Purchase-Order &amp; Inventory Dashboard<small>Design, development, deployment &amp; handover · 40 days</small></div>
+    <div class="fb-v">₹60,000</div>
+  </div>
+
+  <div class="inc-list reveal d1">
+    <div class="inc-row"><span class="ck">✓</span> Marg data integration &amp; import</div>
+    <div class="inc-row"><span class="ck">✓</span> Inventory &amp; sales dashboard</div>
+    <div class="inc-row"><span class="ck">✓</span> AI reorder engine &amp; demand forecasting</div>
+    <div class="inc-row"><span class="ck">✓</span> Purchase-order management with WhatsApp send</div>
+    <div class="inc-row"><span class="ck">✓</span> AI invoice reader (OCR) with PO matching</div>
+    <div class="inc-row"><span class="ck">✓</span> Settings, deployment, training &amp; 30 days of support</div>
+  </div>
+
+  <div class="bundle-badge reveal d1">Payment Schedule · 50 / 50</div>
+  <div class="pay-cards reveal d2">
+    <div class="pay-card"><div class="pay-card-label">50% · Advance</div><div class="pay-card-amt">₹30,000</div><div class="pay-card-note">To begin — non-refundable once work commences</div></div>
+    <div class="pay-card"><div class="pay-card-label">50% · Pre-delivery</div><div class="pay-card-amt">₹30,000</div><div class="pay-card-note">Before final deployment &amp; handover</div></div>
+  </div>
+
+  <p class="care-note reveal d2">
+    Taxes as applicable. <b>The advance is non-refundable once work has commenced.</b> Marg API access, the decryption key and any third-party AI / hosting costs beyond the build are provided by the client or billed at actuals — see the notes below.
+  </p>
+</div>
+
+<!-- TIMELINE -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">04</span><span class="sec-tag">Timeline</span></div>
+  <div class="sec-title reveal">Built and shipped in <em>40 days.</em></div>
+  <p class="sec-lead reveal d1">From receipt of the advance, with Marg access and timely feedback at each stage.</p>
+  <div class="timeline">
+    <div class="tl-row reveal"><div class="tl-week">Days 1–7</div><div class="tl-body"><div class="tl-name">Discovery &amp; Marg integration</div><div class="tl-desc">Map how your store buys, confirm the data from Marg's API and exports, and build the import bridge, clean-up and preview.</div></div></div>
+    <div class="tl-row reveal d1"><div class="tl-week">Days 8–20</div><div class="tl-body"><div class="tl-name">Dashboard &amp; reorder engine</div><div class="tl-desc">The overview and stock health, then the AI reorder engine — demand forecasting, order quantities, safety stock and the "why" behind each suggestion.</div></div></div>
+    <div class="tl-row reveal d2"><div class="tl-week">Days 21–30</div><div class="tl-body"><div class="tl-name">Purchase orders &amp; AI invoice reader</div><div class="tl-desc">PO creation and WhatsApp send, order tracking, then the AI invoice reader with line-by-line OCR and PO matching.</div></div></div>
+    <div class="tl-row reveal d3"><div class="tl-week">Days 31–37</div><div class="tl-body"><div class="tl-name">Settings, tuning &amp; testing</div><div class="tl-desc">Store and per-supplier controls, then end-to-end testing on your real Marg data, with accuracy tuning.</div></div></div>
+    <div class="tl-row reveal d4"><div class="tl-week">Days 38–40</div><div class="tl-body"><div class="tl-name">Deployment &amp; handover</div><div class="tl-desc">Deploy to a secure private URL, walk your team through it, and hand over — followed by 30 days of post-launch support.</div></div></div>
+  </div>
+  <p class="sec-lead reveal d5" style="margin-top:24px;">Timeline runs from receipt of the advance and Marg access. Two rounds of consolidated feedback are included per stage.</p>
+</section>
+
+<!-- TERMS & NOTES -->
+<section class="sec">
+  <div class="sec-hd"><span class="sec-num">05</span><span class="sec-tag">Terms &amp; Notes</span></div>
+  <div class="sec-title reveal">Clear <em>boundaries.</em></div>
+  <div class="terms-grid reveal d1">
+    <div class="tg"><div class="tg-l">Pricing</div><div class="tg-v">Fixed — ₹60,000</div></div>
+    <div class="tg"><div class="tg-l">Currency</div><div class="tg-v">INR, taxes as applicable</div></div>
+    <div class="tg"><div class="tg-l">Timeline</div><div class="tg-v">40 days from advance</div></div>
+    <div class="tg"><div class="tg-l">Feedback</div><div class="tg-v">Two consolidated rounds per stage</div></div>
+    <div class="tg"><div class="tg-l">Ownership</div><div class="tg-v">Source &amp; data to the client on full payment</div></div>
+    <div class="tg"><div class="tg-l">Support</div><div class="tg-v">30 days post-launch included</div></div>
+  </div>
+  <div class="notinc reveal d2">
+    <div class="notinc-l">Please note</div>
+    <div class="notinc-t">
+      The project commences on receipt of the advance and Marg access. <b>Marg API access, the Corporate EDE decryption key and the required Marg exports are provided by the client.</b> Third-party AI usage (invoice reading) and hosting costs beyond the build are billed at actuals or run on the client's own keys. Data accuracy depends on the data exported from Marg. Posting the purchase back into Marg is done via CSV export (Marg has no public write-back API). The advance is non-refundable once work has commenced. Features beyond the scope above will be quoted separately. Ownership of the approved build transfers on full payment.
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-eyebrow reveal">Ready to start?</div>
+  <div class="cta-title reveal d1">Stop guessing.<br><em>Start ordering right.</em></div>
+  <p class="cta-sub reveal d2">See the live prototype, then confirm the scope and the advance — we begin this week.</p>
+  <div class="cta-btns reveal d3">
+    <a href="https://pharmacy-po-desk.vercel.app/" target="_blank" rel="noopener" class="btn-primary">View the prototype →</a>
+    <a href="https://wa.me/919820611285" class="btn-secondary">WhatsApp us</a>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">Crestify · crestify.co · AI Purchase-Order &amp; Inventory Dashboard</span>
+  <span class="fr">Valid 30 days · Confidential</span>
+</footer>
+
+<script>
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
