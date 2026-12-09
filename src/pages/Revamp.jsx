@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 /* ────────────────────────────────────────────────────────────────────────
@@ -92,31 +92,50 @@ const CSS = `
 @media (max-width: 860px) { .rv-nav-links { display: none; } }
 
 /* HERO */
-.rv-hero { position: relative; padding-top: clamp(64px, 10vw, 128px); padding-bottom: clamp(56px, 8vw, 104px); overflow: hidden; }
-.rv-hero-glow { position: absolute; top: -10%; right: -5%; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(255,90,43,0.16) 0%, rgba(255,90,43,0.05) 35%, transparent 68%); filter: blur(10px); pointer-events: none; z-index: 0; }
-.rv-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(28px, 5vw, 64px); align-items: center; position: relative; z-index: 1; }
-.rv-kicker { font-size: 13px; color: var(--ink-2); margin-bottom: 26px; display: inline-flex; align-items: center; gap: 10px; }
+.rv-hero { position: relative; min-height: min(90vh, 900px); display: flex; align-items: center; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(64px, 8vw, 110px); overflow: hidden; }
+.rv-hero-glow { position: absolute; top: 46%; right: -8%; transform: translateY(-50%); width: 58vw; height: 58vw; max-width: 840px; max-height: 840px; border-radius: 50%; background: radial-gradient(circle, rgba(255,90,43,0.22) 0%, rgba(255,90,43,0.06) 38%, transparent 68%); filter: blur(14px); pointer-events: none; z-index: 0; }
+.rv-hero-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: clamp(32px, 5vw, 76px); align-items: center; position: relative; z-index: 1; width: 100%; }
+.rv-kicker { font-size: 13px; color: var(--ink-2); margin-bottom: clamp(22px,3vw,32px); display: inline-flex; align-items: center; gap: 10px; }
 .rv-kicker b { color: var(--accent); font-weight: 500; }
-.rv-h1 { font-family: var(--display); font-weight: 600; font-size: clamp(42px, 6.6vw, 92px); line-height: 0.98; letter-spacing: -0.04em; }
+.rv-h1 { font-family: var(--display); font-weight: 600; font-size: clamp(44px, 6.3vw, 88px); line-height: 0.96; letter-spacing: -0.042em; }
 .rv-h1 .mut { color: var(--ink-3); }
-.rv-hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: var(--ink-2); max-width: 46ch; margin-top: clamp(24px, 3vw, 34px); line-height: 1.6; }
-.rv-hero-cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
-.rv-proof { display: flex; gap: 10px; margin-top: 40px; flex-wrap: wrap; }
+.rv-rot-line { display: block; height: 0.98em; overflow: hidden; }
+.rv-rot { display: inline-block; color: var(--accent); opacity: 1; will-change: transform, opacity; }
+.rv-rot.in { animation: rv-wordup 0.7s var(--ease) both; }
+@keyframes rv-wordup { 0% { opacity: 0; transform: translateY(0.78em); } 100% { opacity: 1; transform: translateY(0); } }
+.rv-hero-sub { font-size: clamp(16px, 1.4vw, 19px); color: var(--ink-2); max-width: 44ch; margin-top: clamp(26px, 3vw, 36px); line-height: 1.65; }
+.rv-hero-cta { display: flex; gap: 12px; margin-top: clamp(30px,3.5vw,40px); flex-wrap: wrap; align-items: center; }
+.rv-proof { display: flex; gap: 10px; margin-top: clamp(30px,4vw,44px); flex-wrap: wrap; }
 .rv-proof span { font-size: 12.5px; color: var(--ink-2); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 
-/* hero visual — floating glass cards with real screenshots */
-.rv-hero-visual { position: relative; height: clamp(380px, 42vw, 540px); }
-.rv-float { position: absolute; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-2); background: var(--glass); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); box-shadow: 0 30px 80px rgba(0,0,0,0.55); will-change: transform, translate; }
-.rv-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rv-float .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to top, rgba(6,7,10,0.9), transparent); }
-.rv-float .cap b { font-size: 13px; font-weight: 500; }
-.rv-float .cap span { font-size: 11px; color: var(--ink-2); }
-.rv-f1 { top: 0; right: 4%; width: 68%; aspect-ratio: 16/11; z-index: 3; animation: rv-bob 7s ease-in-out infinite; }
-.rv-f2 { bottom: 4%; left: 0; width: 56%; aspect-ratio: 16/12; z-index: 2; animation: rv-bob 8.6s ease-in-out 0.6s infinite; }
-.rv-f3 { bottom: 20%; right: 0; width: 34%; aspect-ratio: 3/4; z-index: 1; opacity: 0.92; animation: rv-bob 6.4s ease-in-out 1.1s infinite; }
+/* hero showcase — one dominant tilted product frame */
+.rv-stage { position: relative; perspective: 1600px; }
+.rv-frame { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-2); background: rgba(16,18,24,0.6); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); box-shadow: 0 44px 110px rgba(0,0,0,0.62); transform: rotateY(-9deg) rotateX(4deg); transform-style: preserve-3d; transition: transform 0.5s var(--ease); will-change: transform; }
+.rv-frame-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03); }
+.rv-frame-dots { display: flex; gap: 7px; }
+.rv-frame-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,0.16); display: block; }
+.rv-frame-url { flex: 1; font-size: 12px; color: var(--ink-2); background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; text-align: center; }
+.rv-frame-view { position: relative; aspect-ratio: 16 / 10.5; background: #0a0a0e; }
+.rv-frame-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s var(--ease); }
+.rv-frame-view img.on { opacity: 1; }
+.rv-chip { position: absolute; z-index: 4; display: flex; align-items: center; gap: 9px; padding: 11px 15px; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(14,16,22,0.55); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 22px 54px rgba(0,0,0,0.5); font-size: 13px; white-space: nowrap; will-change: transform, translate; }
+.rv-chip .k { font-size: 11px; color: var(--ink-3); }
+.rv-chip .v { font-family: var(--display); font-weight: 500; }
+.rv-chip .live { width: 8px; height: 8px; border-radius: 50%; background: #35d07f; box-shadow: 0 0 12px #35d07f; }
+.rv-chip-1 { top: -20px; left: -26px; animation: rv-bob 7s ease-in-out infinite; }
+.rv-chip-2 { bottom: 40px; right: -26px; animation: rv-bob 8.4s ease-in-out 0.7s infinite; }
+.rv-chip-3 { bottom: -20px; left: 20%; animation: rv-bob 6.6s ease-in-out 1.2s infinite; }
+.rv-scrollcue { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 9px; z-index: 1; color: var(--ink-3); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.rv-scrollcue .bar { width: 1px; height: 42px; background: rgba(255,255,255,0.12); position: relative; overflow: hidden; }
+.rv-scrollcue .bar::after { content: ''; position: absolute; top: -45%; left: 0; width: 100%; height: 45%; background: var(--accent); animation: rv-cue 1.9s ease-in-out infinite; }
+@keyframes rv-cue { 0% { top: -45%; } 100% { top: 130%; } }
 @media (max-width: 980px) {
+  .rv-hero { min-height: auto; }
   .rv-hero-grid { grid-template-columns: 1fr; }
-  .rv-hero-visual { height: clamp(320px, 70vw, 460px); margin-top: 20px; }
+  .rv-stage { margin-top: 40px; }
+  .rv-frame { transform: none; }
+  .rv-chip-1 { left: 0; } .rv-chip-2 { right: 0; } .rv-chip-3 { display: none; }
+  .rv-scrollcue { display: none; }
 }
 
 /* giant watermark wordmark — abstract type */
@@ -213,7 +232,7 @@ const CSS = `
 .rv-foot-base { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 30px; font-size: 12.5px; color: var(--ink-3); }
 
 /* frosted grain on glass cards */
-.rv-step::after, .rv-cta::after, .rv-float::after {
+.rv-step::after, .rv-cta::after, .rv-chip::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   background-size: 170px 170px;
@@ -221,7 +240,7 @@ const CSS = `
 }
 .rv-step::after  { opacity: 0.10; }
 .rv-cta::after   { opacity: 0.08; }
-.rv-float::after { opacity: 0.14; }
+.rv-chip::after  { opacity: 0.12; }
 
 @media (prefers-reduced-motion: reduce) {
   .rv [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -279,9 +298,24 @@ const TEAM = [
   { nm: 'Aditya Tripathi',rl: 'Operations · Project Management', img: '/aditya.jpeg' },
 ];
 
+/* hero showcase — the key word + product rotate together */
+const SHOW = [
+  { word: 'software',    nm: 'Mockzy', url: 'mockzy.app',   img: '/mockzy.png',     tag: 'AI · SaaS' },
+  { word: 'platforms',   nm: 'Eatops', url: 'eatops.co',    img: '/eatops.png',     tag: 'Café ERP' },
+  { word: 'storefronts', nm: 'Giva',   url: 'giva.co',      img: '/giva-store.png', tag: 'Shopify' },
+];
+
 export default function Revamp() {
   const rootRef = useRef(null);
   const heroVisual = useRef(null);
+  const [hi, setHi] = useState(0);
+
+  // rotate the headline word + product in sync
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setHi(i => (i + 1) % SHOW.length), 3200);
+    return () => clearInterval(t);
+  }, []);
 
   // scroll reveal
   useEffect(() => {
@@ -293,13 +327,14 @@ export default function Revamp() {
     return () => io.disconnect();
   }, []);
 
-  // subtle apple-style parallax on hero cards (pointer)
+  // subtle apple-style tilt + parallax on the hero showcase (pointer)
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
     const v = heroVisual.current;
     if (!v) return;
-    const floats = v.querySelectorAll('.rv-float');
+    const frame = v.querySelector('.rv-frame');
+    const chips = v.querySelectorAll('.rv-chip');
     let raf = 0;
     const onMove = (ev) => {
       const r = v.getBoundingClientRect();
@@ -307,14 +342,15 @@ export default function Revamp() {
       const my = (ev.clientY - r.top) / r.height - 0.5;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        floats.forEach((f, i) => {
-          const depth = (i + 1) * 7;
-          // use the `translate` property so it composes with the CSS float animation (transform)
-          f.style.translate = `${mx * depth}px ${my * depth}px`;
-        });
+        if (frame) frame.style.transform = `rotateY(${-9 + mx * 6}deg) rotateX(${4 - my * 6}deg)`;
+        // `translate` composes with each chip's CSS bob (transform)
+        chips.forEach((c, i) => { const d = (i + 1) * 9; c.style.translate = `${mx * d}px ${my * d}px`; });
       });
     };
-    const onLeave = () => floats.forEach(f => { f.style.translate = '0px 0px'; });
+    const onLeave = () => {
+      if (frame) frame.style.transform = 'rotateY(-9deg) rotateX(4deg)';
+      chips.forEach(c => { c.style.translate = '0px 0px'; });
+    };
     v.addEventListener('pointermove', onMove);
     v.addEventListener('pointerleave', onLeave);
     return () => { v.removeEventListener('pointermove', onMove); v.removeEventListener('pointerleave', onLeave); cancelAnimationFrame(raf); };
@@ -351,7 +387,11 @@ export default function Revamp() {
         <div className="rv-wrap rv-hero-grid">
           <div>
             <div className="rv-kicker" data-reveal><b>●</b> Founder-led execution studio · Dehradun, India</div>
-            <h1 className="rv-h1" data-reveal data-d="1">We build the<br />software your<br />business <span className="mut">runs on.</span></h1>
+            <h1 className="rv-h1" data-reveal data-d="1">
+              We build the<br />
+              <span className="rv-rot-line"><span className="rv-rot in" key={hi}>{SHOW[hi].word}</span></span>
+              your business<br /><span className="mut">runs on.</span>
+            </h1>
             <p className="rv-hero-sub" data-reveal data-d="2">E-commerce systems, software platforms and embedded teams — built by founders, owned end to end. No juniors, no handoffs, no middle-man.</p>
             <div className="rv-hero-cta" data-reveal data-d="3">
               <Link to="/contact" className="rv-btn">Start a project →</Link>
@@ -362,21 +402,24 @@ export default function Revamp() {
             </div>
           </div>
 
-          <div className="rv-hero-visual" ref={heroVisual} data-reveal data-d="2">
-            <div className="rv-float rv-f1">
-              <img src="/giva-store.png" alt="Giva storefront" />
-              <div className="cap"><b>Giva</b><span>Shopify · Live</span></div>
+          <div className="rv-stage" ref={heroVisual} data-reveal data-d="2">
+            <div className="rv-frame">
+              <div className="rv-frame-bar">
+                <div className="rv-frame-dots"><i /><i /><i /></div>
+                <span className="rv-frame-url">{SHOW[hi].url}</span>
+              </div>
+              <div className="rv-frame-view">
+                {SHOW.map((s, i) => (
+                  <img key={s.nm} src={s.img} alt={`${s.nm} — ${s.tag}`} className={i === hi ? 'on' : ''} loading="eager" />
+                ))}
+              </div>
             </div>
-            <div className="rv-float rv-f2">
-              <img src="/mockzy.png" alt="Mockzy product" />
-              <div className="cap"><b>Mockzy</b><span>AI · SaaS</span></div>
-            </div>
-            <div className="rv-float rv-f3">
-              <img src="/eatops.png" alt="Eatops product" />
-              <div className="cap"><b>Eatops</b><span>ERP</span></div>
-            </div>
+            <div className="rv-chip rv-chip-1"><span className="live" /><span className="v">{SHOW[hi].nm}</span><span className="k">live</span></div>
+            <div className="rv-chip rv-chip-2"><span className="v">92%</span><span className="k">retention</span></div>
+            <div className="rv-chip rv-chip-3"><span className="v">50+</span><span className="k">shipped</span></div>
           </div>
         </div>
+        <div className="rv-scrollcue" aria-hidden><span>Scroll</span><span className="bar" /></div>
       </header>
 
       {/* ABSTRACT WATERMARK */}
