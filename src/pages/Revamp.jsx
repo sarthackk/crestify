@@ -43,6 +43,18 @@ const CSS = `
 .rv a { color: inherit; text-decoration: none; }
 .rv-wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
 
+/* ambient gradient field — gives the glass something to refract */
+.rv-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.rv-bg .orb { position: absolute; border-radius: 50%; filter: blur(66px); opacity: 0.55; will-change: transform; }
+.rv-bg .orb-1 { width: 52vw; height: 52vw; background: radial-gradient(circle at 50% 50%, rgba(255,90,43,0.55), transparent 62%); top: -16%; left: 48%; animation: rv-orb1 24s ease-in-out infinite; }
+.rv-bg .orb-2 { width: 46vw; height: 46vw; background: radial-gradient(circle at 50% 50%, rgba(132,88,255,0.42), transparent 62%); top: 32%; left: -14%; animation: rv-orb2 30s ease-in-out infinite; }
+.rv-bg .orb-3 { width: 44vw; height: 44vw; background: radial-gradient(circle at 50% 50%, rgba(10,185,150,0.34), transparent 62%); top: 66%; left: 58%; animation: rv-orb3 34s ease-in-out infinite; }
+@keyframes rv-orb1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-7%,9%) scale(1.15)} }
+@keyframes rv-orb2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(10%,-7%) scale(1.1)} }
+@keyframes rv-orb3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-9%,-9%) scale(1.18)} }
+@keyframes rv-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+.rv-hero, .rv-watermark, .rv-trust, .rv-sec, .rv-stats, .rv-foot { position: relative; z-index: 1; }
+
 /* reveal */
 .rv [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .rv [data-reveal].in { opacity: 1; transform: none; }
@@ -94,14 +106,14 @@ const CSS = `
 
 /* hero visual — floating glass cards with real screenshots */
 .rv-hero-visual { position: relative; height: clamp(380px, 42vw, 540px); }
-.rv-float { position: absolute; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); background: var(--glass); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); box-shadow: 0 30px 80px rgba(0,0,0,0.55); will-change: transform; }
+.rv-float { position: absolute; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); background: var(--glass); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); box-shadow: 0 30px 80px rgba(0,0,0,0.55); will-change: transform, translate; }
 .rv-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rv-float .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to top, rgba(6,7,10,0.9), transparent); }
 .rv-float .cap b { font-size: 13px; font-weight: 500; }
 .rv-float .cap span { font-size: 11px; color: var(--ink-2); }
-.rv-f1 { top: 0; right: 4%; width: 68%; aspect-ratio: 16/11; z-index: 3; }
-.rv-f2 { bottom: 4%; left: 0; width: 56%; aspect-ratio: 16/12; z-index: 2; }
-.rv-f3 { bottom: 20%; right: 0; width: 34%; aspect-ratio: 3/4; z-index: 1; opacity: 0.92; }
+.rv-f1 { top: 0; right: 4%; width: 68%; aspect-ratio: 16/11; z-index: 3; animation: rv-bob 7s ease-in-out infinite; }
+.rv-f2 { bottom: 4%; left: 0; width: 56%; aspect-ratio: 16/12; z-index: 2; animation: rv-bob 8.6s ease-in-out 0.6s infinite; }
+.rv-f3 { bottom: 20%; right: 0; width: 34%; aspect-ratio: 3/4; z-index: 1; opacity: 0.92; animation: rv-bob 6.4s ease-in-out 1.1s infinite; }
 @media (max-width: 980px) {
   .rv-hero-grid { grid-template-columns: 1fr; }
   .rv-hero-visual { height: clamp(320px, 70vw, 460px); margin-top: 20px; }
@@ -119,7 +131,7 @@ const CSS = `
 .rv-lead { font-size: 16px; color: var(--ink-2); max-width: 40ch; line-height: 1.6; }
 
 /* TRUSTED */
-.rv-trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 0; background: var(--bg-2); }
+.rv-trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 0; background: rgba(10,11,15,0.5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .rv-trust-in { display: flex; align-items: center; gap: clamp(28px, 5vw, 64px); flex-wrap: wrap; justify-content: center; }
 .rv-trust-in .lbl { font-size: 12.5px; color: var(--ink-3); }
 .rv-trust-in img { height: 26px; width: auto; max-width: 118px; object-fit: contain; filter: grayscale(1) brightness(1.7) opacity(0.6); transition: filter 0.4s var(--ease); }
@@ -127,7 +139,7 @@ const CSS = `
 
 /* WORK grid */
 .rv-work { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(16px, 2vw, 26px); }
-.rv-card { display: block; border-radius: 18px; overflow: hidden; position: relative; border: 1px solid var(--line); background: var(--bg-2); transition: transform 0.6s var(--ease), border-color 0.4s var(--ease), box-shadow 0.6s var(--ease); }
+.rv-card { display: block; border-radius: 18px; overflow: hidden; position: relative; border: 1px solid var(--line); background: rgba(14,16,22,0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform 0.6s var(--ease), border-color 0.4s var(--ease), box-shadow 0.6s var(--ease); }
 .rv-card:hover { transform: translateY(-7px); border-color: var(--line-2); box-shadow: 0 32px 70px rgba(0,0,0,0.5); }
 .rv-card .shot { aspect-ratio: 16/11; overflow: hidden; position: relative; background: #0a0a0e; }
 .rv-card .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease), filter 0.6s var(--ease); filter: saturate(0.95) brightness(0.92); }
@@ -155,7 +167,7 @@ const CSS = `
 @media (max-width: 820px) { .rv-svc-row { grid-template-columns: 1fr; gap: 12px; } .rv-svc-row .tags { justify-content: flex-start; } }
 
 /* STATS band */
-.rv-stats { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rv-stats { background: rgba(10,11,15,0.46); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .rv-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 40px); padding: clamp(56px, 7vw, 100px) 0; }
 .rv-stat .n { font-family: var(--display); font-weight: 600; font-size: clamp(50px, 8vw, 104px); line-height: 0.85; letter-spacing: -0.04em; }
 .rv-stat .n em { font-style: normal; color: var(--accent); }
@@ -184,7 +196,7 @@ const CSS = `
 @media (max-width: 860px) { .rv-team { grid-template-columns: 1fr 1fr; } }
 
 /* CTA */
-.rv-cta { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--line-2); background: var(--bg-2); padding: clamp(48px, 7vw, 100px) clamp(28px, 5vw, 72px); text-align: center; }
+.rv-cta { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--line-2); background: rgba(12,13,17,0.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); padding: clamp(48px, 7vw, 100px) clamp(28px, 5vw, 72px); text-align: center; }
 .rv-cta-glow { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%); width: 70vw; max-width: 720px; height: 420px; background: radial-gradient(circle, rgba(255,90,43,0.18) 0%, transparent 65%); pointer-events: none; }
 .rv-cta h2 { position: relative; font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.04em; max-width: 20ch; margin: 0 auto; }
 .rv-cta p { position: relative; font-size: 17px; color: var(--ink-2); margin: 22px auto 0; max-width: 42ch; }
@@ -285,12 +297,13 @@ export default function Revamp() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         floats.forEach((f, i) => {
-          const depth = (i + 1) * 6;
-          f.style.transform = `translate3d(${mx * depth}px, ${my * depth}px, 0)`;
+          const depth = (i + 1) * 7;
+          // use the `translate` property so it composes with the CSS float animation (transform)
+          f.style.translate = `${mx * depth}px ${my * depth}px`;
         });
       });
     };
-    const onLeave = () => floats.forEach(f => { f.style.transform = 'translate3d(0,0,0)'; });
+    const onLeave = () => floats.forEach(f => { f.style.translate = '0px 0px'; });
     v.addEventListener('pointermove', onMove);
     v.addEventListener('pointerleave', onLeave);
     return () => { v.removeEventListener('pointermove', onMove); v.removeEventListener('pointerleave', onLeave); cancelAnimationFrame(raf); };
@@ -299,6 +312,13 @@ export default function Revamp() {
   return (
     <div className="rv" ref={rootRef}>
       <style>{CSS}</style>
+
+      {/* ambient gradient field */}
+      <div className="rv-bg" aria-hidden>
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
 
       {/* NAV */}
       <nav className="rv-nav">
@@ -387,7 +407,7 @@ export default function Revamp() {
       </section>
 
       {/* SERVICES */}
-      <section className="rv-sec" id="services" style={{ background: 'var(--bg-2)', borderTop: '1px solid var(--line)' }}>
+      <section className="rv-sec" id="services" style={{ background: 'rgba(10,11,15,0.5)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderTop: '1px solid var(--line)' }}>
         <div className="rv-wrap">
           <div className="rv-sec-head">
             <h2 className="rv-h2" data-reveal>Five services.<br /><span className="mut">All founder-led.</span></h2>
@@ -437,7 +457,7 @@ export default function Revamp() {
       </section>
 
       {/* TEAM */}
-      <section className="rv-sec" style={{ background: 'var(--bg-2)', borderTop: '1px solid var(--line)' }}>
+      <section className="rv-sec" style={{ background: 'rgba(10,11,15,0.5)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderTop: '1px solid var(--line)' }}>
         <div className="rv-wrap">
           <div className="rv-sec-head">
             <h2 className="rv-h2" data-reveal>The people<br /><span className="mut">who build it.</span></h2>
