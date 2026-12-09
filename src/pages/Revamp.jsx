@@ -150,11 +150,19 @@ const CSS = `
 .rv-lead { font-size: 16px; color: var(--ink-2); max-width: 40ch; line-height: 1.6; }
 
 /* TRUSTED */
-.rv-trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 0; background: rgba(10,11,15,0.5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.rv-trust-in { display: flex; align-items: center; gap: clamp(28px, 5vw, 64px); flex-wrap: wrap; justify-content: center; }
-.rv-trust-in .lbl { font-size: 12.5px; color: var(--ink-3); }
-.rv-trust-in img { height: 26px; width: auto; max-width: 118px; object-fit: contain; filter: grayscale(1) brightness(1.7) opacity(0.6); transition: filter 0.4s var(--ease); }
-.rv-trust-in img:hover { filter: grayscale(0) brightness(1) opacity(1); }
+.rv-trust { padding: clamp(40px, 6vw, 80px) 0; }
+.rv-trust-bar { display: flex; align-items: stretch; border: 1px solid var(--line-2); border-radius: 18px; background: rgba(14,16,22,0.5); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 26px 64px rgba(0,0,0,0.42); overflow: hidden; }
+.rv-trust-lbl { flex-shrink: 0; display: flex; align-items: center; padding: 0 clamp(18px,2vw,30px); font-size: 12.5px; color: var(--ink-2); border-right: 1px solid var(--line); background: rgba(255,255,255,0.03); white-space: nowrap; }
+.rv-trust-marquee { flex: 1; min-width: 0; display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.rv-trust-track { display: flex; align-items: center; gap: clamp(40px, 5vw, 70px); padding: clamp(18px,2vw,24px) clamp(20px,2.5vw,35px) clamp(18px,2vw,24px) 0; flex-shrink: 0; animation: rv-marq 28s linear infinite; }
+.rv-trust-bar:hover .rv-trust-track { animation-play-state: paused; }
+.rv-trust-track img { height: 24px; width: auto; max-width: 122px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.5; transition: opacity 0.3s var(--ease); flex-shrink: 0; }
+.rv-trust-track img:hover { opacity: 1; }
+@keyframes rv-marq { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (max-width: 620px) {
+  .rv-trust-bar { flex-direction: column; }
+  .rv-trust-lbl { border-right: none; border-bottom: 1px solid var(--line); justify-content: center; padding: 12px; }
+}
 
 /* WORK grid */
 .rv-work { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(16px, 2vw, 26px); }
@@ -427,9 +435,18 @@ export default function Revamp() {
 
       {/* TRUSTED */}
       <div className="rv-trust">
-        <div className="rv-wrap rv-trust-in">
-          <span className="lbl">Trusted by teams at</span>
-          {CLIENTS.map(c => <img key={c.n} src={c.img} alt={c.n} />)}
+        <div className="rv-wrap">
+          <div className="rv-trust-bar">
+            <span className="rv-trust-lbl">Trusted by teams at</span>
+            <div className="rv-trust-marquee">
+              <div className="rv-trust-track">
+                {CLIENTS.map(c => <img key={c.n} src={c.img} alt={c.n} />)}
+              </div>
+              <div className="rv-trust-track" aria-hidden>
+                {CLIENTS.map(c => <img key={c.n + '2'} src={c.img} alt="" />)}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
