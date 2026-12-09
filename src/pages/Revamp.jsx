@@ -71,7 +71,7 @@ const CSS = `
   padding: 11px 16px 11px 20px;
   background: rgba(10,11,15,0.55);
   -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
-  border: 1px solid var(--line); border-radius: 16px;
+  border: 1px solid var(--line); border-radius: 20px;
 }
 .rv-brand { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.03em; display: flex; align-items: center; gap: 9px; }
 .rv-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
@@ -81,7 +81,7 @@ const CSS = `
 .rv-btn {
   font-family: var(--sans); font-size: 14px; font-weight: 500; color: #fff;
   background: var(--accent); border: none; cursor: pointer;
-  padding: 11px 20px; border-radius: 11px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.3s var(--ease);
 }
 .rv-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,90,43,0.35); }
@@ -106,7 +106,7 @@ const CSS = `
 
 /* hero visual — floating glass cards with real screenshots */
 .rv-hero-visual { position: relative; height: clamp(380px, 42vw, 540px); }
-.rv-float { position: absolute; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); background: var(--glass); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); box-shadow: 0 30px 80px rgba(0,0,0,0.55); will-change: transform, translate; }
+.rv-float { position: absolute; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-2); background: var(--glass); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); box-shadow: 0 30px 80px rgba(0,0,0,0.55); will-change: transform, translate; }
 .rv-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rv-float .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to top, rgba(6,7,10,0.9), transparent); }
 .rv-float .cap b { font-size: 13px; font-weight: 500; }
@@ -139,7 +139,7 @@ const CSS = `
 
 /* WORK grid */
 .rv-work { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(16px, 2vw, 26px); }
-.rv-card { display: block; border-radius: 18px; overflow: hidden; position: relative; border: 1px solid var(--line); background: rgba(14,16,22,0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform 0.6s var(--ease), border-color 0.4s var(--ease), box-shadow 0.6s var(--ease); }
+.rv-card { display: block; border-radius: 22px; overflow: hidden; position: relative; border: 1px solid var(--line); background: rgba(14,16,22,0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform 0.6s var(--ease), border-color 0.4s var(--ease), box-shadow 0.6s var(--ease); }
 .rv-card:hover { transform: translateY(-7px); border-color: var(--line-2); box-shadow: 0 32px 70px rgba(0,0,0,0.5); }
 .rv-card .shot { aspect-ratio: 16/11; overflow: hidden; position: relative; background: #0a0a0e; }
 .rv-card .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease), filter 0.6s var(--ease); filter: saturate(0.95) brightness(0.92); }
@@ -176,7 +176,7 @@ const CSS = `
 
 /* PROCESS */
 .rv-proc { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); }
-.rv-step { border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 2.4vw, 30px); background: var(--glass); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); transition: border-color 0.4s var(--ease), transform 0.5s var(--ease), background 0.4s var(--ease); }
+.rv-step { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; padding: clamp(22px, 2.4vw, 30px); background: var(--glass); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); transition: border-color 0.4s var(--ease), transform 0.5s var(--ease), background 0.4s var(--ease); }
 .rv-step:hover { border-color: var(--line-2); transform: translateY(-4px); background: var(--glass-2); }
 .rv-step .dur { font-size: 11.5px; color: var(--accent); margin-bottom: 14px; }
 .rv-step .t { font-family: var(--display); font-weight: 500; font-size: clamp(19px, 2vw, 24px); letter-spacing: -0.02em; }
@@ -186,7 +186,7 @@ const CSS = `
 
 /* TEAM */
 .rv-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 22px); }
-.rv-person { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); transition: border-color 0.4s var(--ease), transform 0.5s var(--ease); }
+.rv-person { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); transition: border-color 0.4s var(--ease), transform 0.5s var(--ease); }
 .rv-person:hover { border-color: var(--line-2); transform: translateY(-5px); }
 .rv-person .ph { aspect-ratio: 1/1; overflow: hidden; background: #0a0a0e; }
 .rv-person .ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.2) brightness(0.95); transition: filter 0.5s var(--ease), transform 1s var(--ease); }
@@ -211,6 +211,17 @@ const CSS = `
 .rv-foot-col a:hover { color: var(--ink); }
 .rv-foot-mark { font-family: var(--display); font-weight: 700; font-size: clamp(60px, 15vw, 210px); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.12); }
 .rv-foot-base { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 30px; font-size: 12.5px; color: var(--ink-3); }
+
+/* frosted grain on glass cards */
+.rv-step::after, .rv-cta::after, .rv-float::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 170px 170px;
+  mix-blend-mode: overlay;
+}
+.rv-step::after  { opacity: 0.10; }
+.rv-cta::after   { opacity: 0.08; }
+.rv-float::after { opacity: 0.14; }
 
 @media (prefers-reduced-motion: reduce) {
   .rv [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
