@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { ContactDrawerProvider } from './components/shared/ContactDrawer.jsx';
 import { PMAuthProvider, PMProtected } from './pages/pm/PMAuth.jsx';
 import PMLogin      from './pages/pm/PMLogin.jsx';
@@ -6,6 +6,7 @@ import PMDashboard  from './pages/pm/PMDashboard.jsx';
 import PMBoard      from './pages/pm/PMBoard.jsx';
 import PMClientView from './pages/pm/PMClientView.jsx';
 import Home from './pages/Home.jsx';
+import Revamp from './pages/Revamp.jsx';
 import About from './pages/About.jsx';
 import Services from './pages/Services.jsx';
 import Work from './pages/Work.jsx';
@@ -40,6 +41,8 @@ import SaaSDevelopment from './pages/seo/SaaSDevelopment.jsx';
 import MVPDevelopment from './pages/seo/MVPDevelopment.jsx';
 
 function AnnouncementBar() {
+  const { pathname } = useLocation();
+  if (pathname === '/revamp') return null;
   const Item = () => (
     <a href="https://eatops.co" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginRight: 60, fontSize: 12, letterSpacing: '0.01em', color: '#fff', fontWeight: 500, whiteSpace: 'nowrap', textDecoration: 'none' }}>
       <span aria-hidden style={{ opacity: 0.85 }}>✦</span>
@@ -68,6 +71,7 @@ export default function App() {
     <AnnouncementBar />
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/revamp" element={<Revamp />} />
       <Route path="/about" element={<About />} />
       <Route path="/services" element={<Services />} />
       <Route path="/work" element={<Work />} />
