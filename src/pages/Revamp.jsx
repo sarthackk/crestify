@@ -172,6 +172,22 @@ const CSS = `
 .cv-person .pr { font-family: var(--label); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin-top: 6px; }
 @media (max-width: 760px) { .cv-team { grid-template-columns: 1fr 1fr; } }
 
+/* illustration placeholders — "plate to be engraved" */
+.cv-ph { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; text-align: center; padding: 22px; border: 1px solid var(--line-2); background: var(--paper-2); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 15px 15px; }
+.cv-ph::before, .cv-ph::after { content: ''; position: absolute; width: 11px; height: 11px; border: 1px solid var(--ink-3); opacity: 0.45; }
+.cv-ph::before { top: 7px; left: 7px; border-right: none; border-bottom: none; }
+.cv-ph::after { bottom: 7px; right: 7px; border-left: none; border-top: none; }
+.cv-ph-plus { width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--orange); background: var(--paper); margin-bottom: 2px; }
+.cv-ph-k { font-family: var(--label); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-3); }
+.cv-ph-t { font-family: var(--serif); font-size: clamp(16px, 1.8vw, 22px); color: var(--ink-2); line-height: 1.1; max-width: 22ch; }
+.cv-ph-s { font-family: var(--label); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); max-width: 24ch; }
+.cv-ph-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(12px, 1.5vw, 18px); margin-top: clamp(32px, 4.5vw, 56px); }
+.cv-ph-row .cv-ph { aspect-ratio: 3 / 4; padding: 16px 12px; gap: 7px; }
+.cv-ph-row .cv-ph .cv-ph-plus { width: 30px; height: 30px; font-size: 16px; }
+.cv-ph-row .cv-ph .cv-ph-t { font-size: 15px; }
+@media (max-width: 860px) { .cv-ph-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .cv-ph-row { grid-template-columns: 1fr; } }
+
 /* statement */
 .cv-statement { position: relative; }
 .cv-statement-grid { display: grid; grid-template-columns: 1fr clamp(220px, 28vw, 360px); gap: clamp(32px,6vw,80px); align-items: center; }
@@ -211,8 +227,8 @@ const CSS = `
 
 /* CTA */
 .cv-cta { position: relative; overflow: hidden; }
-.cv-cta-art { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: clamp(280px, 42vw, 620px); z-index: 0; pointer-events: none; opacity: 0.9; }
-.cv-cta-art img { width: 100%; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 60% 50%, #000 40%, transparent 78%); mask-image: radial-gradient(ellipse 70% 70% at 60% 50%, #000 40%, transparent 78%); }
+.cv-cta-art { position: absolute; right: clamp(16px, 3vw, 56px); top: 50%; transform: translateY(-50%); width: clamp(240px, 32vw, 420px); z-index: 1; }
+@media (max-width: 820px) { .cv-cta-art { display: none; } }
 .cv-cta-in { position: relative; z-index: 1; max-width: 20ch; }
 .cv-cta-h { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6.4vw, 96px); line-height: 0.98; letter-spacing: -0.035em; }
 .cv-cta-sub { font-size: 16px; color: var(--ink-2); margin-top: 22px; max-width: 42ch; }
@@ -369,6 +385,22 @@ export default function Revamp() {
               </div>
             ))}
           </div>
+          <div className="cv-ph-row">
+            {[
+              { t: 'ERP & Core', s: 'Architect · blueprint' },
+              { t: 'Internal Tools', s: 'Hephaestus · gears' },
+              { t: 'Mobile & Web', s: 'Mercury · tablet' },
+              { t: 'E-commerce', s: 'Mercury · caduceus' },
+              { t: 'Applied AI', s: 'Clockwork mind' },
+            ].map((m, i) => (
+              <div className="cv-ph" key={m.t} data-rv data-d={(i % 3) + 1}>
+                <div className="cv-ph-plus">+</div>
+                <div className="cv-ph-k">Motif</div>
+                <div className="cv-ph-t">{m.t}</div>
+                <div className="cv-ph-s">{m.s}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -380,8 +412,12 @@ export default function Revamp() {
             <p className="cv-ssent">is an <span className="cv-orange">AI-first</span> software studio. We build the core software enterprises run on — <span className="cv-orange">ERPs</span>, internal systems and e-commerce — bringing traditional businesses into the modern, AI-driven era.</p>
           </div>
           <div className="cv-fig" data-rv data-d="1">
-            <div className="blk" />
-            <img className="cv-eng" src="/revamp/figure.jpg" alt="Classical engraving of a figure" />
+            <div className="cv-ph" style={{ position: 'absolute', inset: 0 }}>
+              <div className="cv-ph-plus">+</div>
+              <div className="cv-ph-k">Illustration · Fig. II</div>
+              <div className="cv-ph-t">Minerva, standing</div>
+              <div className="cv-ph-s">Portrait 3:4 · holding a tablet</div>
+            </div>
           </div>
         </div>
       </section>
@@ -404,6 +440,12 @@ export default function Revamp() {
                 <div className="cv-cd">{p.d}</div>
               </div>
             ))}
+          </div>
+          <div className="cv-ph" data-rv style={{ marginTop: 'clamp(16px,2vw,24px)', aspectRatio: '16 / 5' }}>
+            <div className="cv-ph-plus">+</div>
+            <div className="cv-ph-k">Illustration · AI motif</div>
+            <div className="cv-ph-t">Orrery / astrolabe as a network</div>
+            <div className="cv-ph-s">Wide · constellation lattice</div>
           </div>
         </div>
       </section>
@@ -475,7 +517,14 @@ export default function Revamp() {
 
       {/* CTA */}
       <section className="cv-sec cv-cta" style={{ borderTop: '1px solid var(--line)' }} id="journal">
-        <div className="cv-cta-art" aria-hidden><img className="cv-eng cv-eng-orange" src="/revamp/arch.jpg" alt="" /></div>
+        <div className="cv-cta-art">
+          <div className="cv-ph" style={{ width: '100%', aspectRatio: '4 / 3' }}>
+            <div className="cv-ph-plus">+</div>
+            <div className="cv-ph-k">Illustration · Fig. III</div>
+            <div className="cv-ph-t">Hands reaching</div>
+            <div className="cv-ph-s">Landscape · network node</div>
+          </div>
+        </div>
         <div className="cv-wrap">
           <div className="cv-cta-in">
             <div className="cv-kick cv-mono" data-rv>( Let's build )</div>
