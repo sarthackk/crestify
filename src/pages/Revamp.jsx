@@ -85,8 +85,13 @@ const CSS = `
 .cv-hero { position: relative; min-height: 96vh; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(48px, 7vw, 92px); overflow: hidden; }
 .cv-hero-inner { position: relative; z-index: 2; text-align: center; max-width: 1060px; margin: 0 auto; padding: 0 var(--pad); }
 .cv-eyebrow { margin-bottom: clamp(22px, 3vw, 32px); }
-.cv-h1 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; font-size: clamp(38px, 5.7vw, 78px); line-height: 0.92; letter-spacing: -0.02em; }
+.cv-h1 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; font-size: clamp(38px, 5.7vw, 78px); line-height: 0.96; letter-spacing: -0.02em; }
 .cv-h1 .cv-g { color: var(--ink-3); }
+/* serif word mixed into the sans caps headline */
+.cv-h1 .ser { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.005em; font-size: 1.08em; padding-right: 0.06em; }
+/* orange highlight overlay on a word */
+.cv-h1 .hl { position: relative; display: inline-block; color: var(--paper); padding: 0 0.12em; }
+.cv-h1 .hl::before { content: ''; position: absolute; left: 0; right: 0; top: 0.1em; bottom: 0.08em; background: var(--orange); z-index: -1; }
 .cv-hero-sub { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 2vw, 25px); color: var(--ink-2); max-width: 40ch; margin: clamp(22px,3vw,30px) auto 0; line-height: 1.5; letter-spacing: -0.01em; }
 .cv-hero-cta { margin-top: clamp(28px, 3.5vw, 40px); display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .cv-hero-art { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1; pointer-events: none; }
@@ -294,7 +299,7 @@ export default function Revamp() {
       <header className="cv-hero">
         <div className="cv-hero-inner">
           <div className="cv-eyebrow cv-mono" data-rv>( Founder-led execution studio · Dehradun, India )</div>
-          <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="cv-g">software</span> your<br />business runs on.</h1>
+          <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="ser">software</span> your<br /><span className="hl">business</span> runs on.</h1>
           <p className="cv-hero-sub" data-rv data-d="2">E-commerce systems, software platforms and embedded teams — built by founders, owned end to end. No juniors, no handoffs, no agencies playing middle-man.</p>
           <div className="cv-hero-cta" data-rv data-d="3">
             <Link to="/contact" className="cv-btn">Start a project</Link>
