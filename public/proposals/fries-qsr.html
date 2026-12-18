@@ -193,6 +193,34 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .notinc-t { font-size: 13px; color: var(--ts); line-height: 1.8; }
 .notinc-t b { color: var(--tp); font-weight: 500; }
 
+/* NEXT WE OFFER — EATOPS (highlighted band) */
+.eat-section { position: relative; overflow: hidden; background:
+    radial-gradient(ellipse 50% 70% at 92% 10%, rgba(92,176,64,0.18) 0%, transparent 60%),
+    linear-gradient(180deg, #F3F8E9 0%, #E6F1D2 100%);
+  border-top: 2px solid #3A6B24; }
+.eat-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #5CB040, #A6C47C, #3A6B24); }
+.eat-section .sec-tag { border-color: rgba(60,107,36,0.4); color: #35631F; background: rgba(92,176,64,0.08); }
+.eat-section .sec-title em { color: #35631F; }
+.eat-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.eat-logo { font-family: var(--serif); font-size: 26px; color: #35631F; }
+.eat-pill { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #35631F; border: 1px solid rgba(60,107,36,0.4); background: rgba(92,176,64,0.1); padding: 3px 9px; border-radius: 40px; }
+.eat-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 30px; border: 1px solid rgba(60,107,36,0.25); border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.5); }
+.eat-stat { padding: 22px 24px; border-right: 1px solid rgba(60,107,36,0.18); }
+.eat-stat:last-child { border-right: none; }
+.eat-stat .es-n { font-family: var(--serif); font-size: clamp(22px, 3.2vw, 32px); color: #3A6B24; line-height: 1; margin-bottom: 6px; }
+.eat-stat .es-l { font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ts); line-height: 1.4; }
+.eat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; margin-top: 28px; }
+.eat-card { border: 1px solid var(--black10); border-radius: 8px; background: #fff; padding: 22px 24px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.eat-card:hover { border-color: rgba(92,176,64,0.55); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(44,90,20,0.1); }
+.eat-card .ec-n { font-family: var(--serif); font-size: 19px; margin-bottom: 7px; }
+.eat-card .ec-d { font-size: 12.5px; color: var(--ts); line-height: 1.65; }
+.eat-tags-l { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ts); margin: 34px 0 2px; }
+.eat-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.eat-tag { font-size: 11.5px; color: #35631F; background: rgba(255,255,255,0.7); border: 1px solid rgba(60,107,36,0.32); border-radius: 40px; padding: 7px 14px; }
+.eat-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 30px; background: #3F7A26; color: #fff; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 13px 26px; border-radius: 3px; text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
+.eat-link:hover { opacity: 0.9; }
+@media (max-width: 639px) { .eat-stats { grid-template-columns: 1fr 1fr; } .eat-stat:nth-child(2) { border-right: none; } .eat-stat:nth-child(1), .eat-stat:nth-child(2) { border-bottom: 1px solid rgba(60,107,36,0.18); } }
+
 /* CTA */
 .cta-section { background: var(--black); padding: clamp(56px, 9vw, 96px) var(--pad); text-align: center; position: relative; overflow: hidden; }
 .cta-section::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(247,196,79,0.18) 0%, transparent 70%); }
@@ -681,6 +709,51 @@ footer .fr { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; 
       Brand naming &amp; trademark registration. Printing &amp; packaging manufacturing. Kiosk &amp; cart fabrication. Structural &amp; architectural design. Signage manufacturing &amp; installation. Custom 3D modelling &amp; rendering. Food photography &amp; videography. Extensive copywriting. Paid fonts, stock images &amp; third-party assets. Website design &amp; development. Social media management &amp; recurring content. On-site visits, travel &amp; accommodation. Additional outlet &amp; franchise-specific adaptations. <b>Anything outside the approved scope is quoted separately.</b> Packaging dimensions, dielines, kiosk/cart specifications and accurate product information, pricing and mandatory regulatory content are provided by the client or manufacturer.
     </div>
   </div>
+</section>
+
+<!-- NEXT WE OFFER — EATOPS -->
+<section class="sec eat-section">
+  <div class="sec-hd"><span class="sec-num">09</span><span class="sec-tag">Next, We Offer</span></div>
+  <div class="eat-top reveal">
+    <span class="eat-logo">Eatops</span>
+    <span class="eat-pill">Live · eatops.co</span>
+  </div>
+  <div class="sec-title reveal d1">Run the counter on <em>Eatops.</em></div>
+  <p class="sec-lead reveal d1">
+    Once the brand is in place, Eatops runs it day to day — our café &amp; QSR ERP, automation and loyalty platform. One system for the counter, the fry station, online orders and keeping customers coming back — and it scales cleanly as you add outlets and franchises.
+  </p>
+
+  <div class="eat-stats reveal d1">
+    <div class="eat-stat"><div class="es-n">1</div><div class="es-l">System for the<br>whole counter</div></div>
+    <div class="eat-stat"><div class="es-n">QR</div><div class="es-l">Scan, order<br>&amp; pay</div></div>
+    <div class="eat-stat"><div class="es-n">24/7</div><div class="es-l">Live sales<br>&amp; reports</div></div>
+    <div class="eat-stat"><div class="es-n">Multi</div><div class="es-l">Outlet &amp;<br>franchise ready</div></div>
+  </div>
+
+  <div class="eat-grid">
+    <div class="eat-card reveal d1"><div class="ec-n">Orders &amp; Billing</div><div class="ec-d">Fast counter, takeaway and online orders in one flow — tokens, KOTs, splits and quick settlements.</div></div>
+    <div class="eat-card reveal d2"><div class="ec-n">Fry-Station Ops</div><div class="ec-d">A real-time kitchen display and ticketing so the counter and the fryer stay in sync through the rush.</div></div>
+    <div class="eat-card reveal d3"><div class="ec-n">QR &amp; Digital Menu</div><div class="ec-d">Scan-to-order menus at the cart, kiosk and online — the same menu we design, live for customers.</div></div>
+    <div class="eat-card reveal d4"><div class="ec-n">Loyalty &amp; CRM</div><div class="ec-d">Points, rewards and a customer database that bring diners back — tied to the brand, running automatically.</div></div>
+    <div class="eat-card reveal d1"><div class="ec-n">Menu &amp; Inventory</div><div class="ec-d">Items, pricing, recipes and stock in one place, with low-stock alerts and wastage control.</div></div>
+    <div class="eat-card reveal d2"><div class="ec-n">Offers &amp; Marketing</div><div class="ec-d">Combos, happy-hour offers and coupons, plus WhatsApp and SMS campaigns to your own customer list.</div></div>
+    <div class="eat-card reveal d3"><div class="ec-n">Reports &amp; Insights</div><div class="ec-d">Daily sales, best-sellers, peak hours and footfall — the numbers you need to decide what comes next.</div></div>
+    <div class="eat-card reveal d4"><div class="ec-n">Multi-Outlet &amp; Franchise</div><div class="ec-d">Role-based access and per-outlet control — add a second cart, kiosk or franchise without changing systems.</div></div>
+  </div>
+
+  <div class="eat-tags-l reveal">Also includes</div>
+  <div class="eat-tags reveal d1">
+    <span class="eat-tag">Counter billing</span>
+    <span class="eat-tag">KOT printing</span>
+    <span class="eat-tag">Online order integrations</span>
+    <span class="eat-tag">Feedback capture</span>
+    <span class="eat-tag">Digital receipts</span>
+    <span class="eat-tag">GST-ready billing</span>
+    <span class="eat-tag">Day-close reports</span>
+    <span class="eat-tag">Vendor &amp; purchase</span>
+  </div>
+
+  <a href="https://eatops.co" target="_blank" rel="noopener" class="eat-link reveal d2">Explore Eatops →</a>
 </section>
 
 <!-- CTA -->
