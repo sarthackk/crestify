@@ -82,8 +82,8 @@ const CSS = `
 @media (max-width: 820px) { .cv-nav-links { display: none; } }
 
 /* HERO */
-.cv-hero { position: relative; display: flex; flex-direction: column; padding-top: clamp(44px, 6vw, 84px); overflow: hidden; }
-.cv-hero-inner { position: relative; z-index: 2; text-align: center; max-width: 1060px; margin: 0 auto clamp(22px, 3.5vw, 48px); padding: 0 var(--pad); }
+.cv-hero { position: relative; display: flex; flex-direction: column; padding-top: clamp(34px, 4.5vw, 68px); overflow: hidden; }
+.cv-hero-inner { position: relative; z-index: 2; text-align: center; max-width: 1060px; margin: 0 auto clamp(6px, 1.5vw, 20px); padding: 0 var(--pad); }
 .cv-eyebrow { margin-bottom: clamp(22px, 3vw, 32px); }
 .cv-h1 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; font-size: clamp(38px, 5.7vw, 78px); line-height: 0.96; letter-spacing: -0.02em; }
 .cv-h1 .cv-g { color: var(--ink-3); }
@@ -94,10 +94,10 @@ const CSS = `
 .cv-h1 .hl::before { content: ''; position: absolute; left: 0; right: 0; top: 0.1em; bottom: 0.08em; background: var(--orange); z-index: -1; }
 .cv-hero-sub { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 2vw, 25px); color: var(--ink-2); max-width: 40ch; margin: clamp(22px,3vw,30px) auto 0; line-height: 1.5; letter-spacing: -0.01em; }
 .cv-hero-cta { margin-top: clamp(28px, 3.5vw, 40px); display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.cv-hero-art { position: relative; width: 100%; height: clamp(340px, 46vw, 600px); z-index: 1; pointer-events: none; overflow: hidden; }
-.cv-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); }
-.cv-hero-art .blue { -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); mask-composite: intersect; opacity: 0.85; }
+.cv-hero-art { position: relative; width: 100%; height: clamp(420px, 56vw, 740px); z-index: 1; pointer-events: none; overflow: hidden; }
+.cv-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); }
+.cv-hero-art .blue { -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); mask-composite: intersect; opacity: 0.85; }
 .cv-scrollcue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 3; }
 
 /* SECTION */
