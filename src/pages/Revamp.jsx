@@ -62,7 +62,7 @@ const CSS = `
 
 /* engraving blend — ink dissolves into the paper via multiply */
 .cv-eng { display: block; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.06) brightness(1.03); }
-.cv-eng-orange { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-14deg) brightness(1.04) contrast(1.02); }
+.cv-eng-orange { filter: grayscale(1) sepia(1) saturate(4.2) hue-rotate(-16deg) brightness(1.02) contrast(1.02); }
 
 /* NAV */
 .cv-nav { position: sticky; top: 0; z-index: 50; background: rgba(243,241,235,0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -82,8 +82,8 @@ const CSS = `
 @media (max-width: 820px) { .cv-nav-links { display: none; } }
 
 /* HERO */
-.cv-hero { position: relative; min-height: 96vh; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(48px, 7vw, 92px); overflow: hidden; }
-.cv-hero-inner { position: relative; z-index: 2; text-align: center; max-width: 1060px; margin: 0 auto; padding: 0 var(--pad); }
+.cv-hero { position: relative; display: flex; flex-direction: column; padding-top: clamp(44px, 6vw, 84px); overflow: hidden; }
+.cv-hero-inner { position: relative; z-index: 2; text-align: center; max-width: 1060px; margin: 0 auto clamp(22px, 3.5vw, 48px); padding: 0 var(--pad); }
 .cv-eyebrow { margin-bottom: clamp(22px, 3vw, 32px); }
 .cv-h1 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; font-size: clamp(38px, 5.7vw, 78px); line-height: 0.96; letter-spacing: -0.02em; }
 .cv-h1 .cv-g { color: var(--ink-3); }
@@ -94,10 +94,10 @@ const CSS = `
 .cv-h1 .hl::before { content: ''; position: absolute; left: 0; right: 0; top: 0.1em; bottom: 0.08em; background: var(--orange); z-index: -1; }
 .cv-hero-sub { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 2vw, 25px); color: var(--ink-2); max-width: 40ch; margin: clamp(22px,3vw,30px) auto 0; line-height: 1.5; letter-spacing: -0.01em; }
 .cv-hero-cta { margin-top: clamp(28px, 3.5vw, 40px); display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.cv-hero-art { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1; pointer-events: none; }
-.cv-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); }
-.cv-hero-art .blue { -webkit-mask-image: linear-gradient(105deg, #000 6%, transparent 46%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(105deg, #000 6%, transparent 46%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); mask-composite: intersect; }
+.cv-hero-art { position: relative; width: 100%; height: clamp(340px, 46vw, 600px); z-index: 1; pointer-events: none; overflow: hidden; }
+.cv-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); }
+.cv-hero-art .blue { -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%); mask-composite: intersect; opacity: 0.85; }
 .cv-scrollcue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 3; }
 
 /* SECTION */
@@ -306,15 +306,15 @@ export default function Revamp() {
         <div className="cv-hero-inner">
           <div className="cv-eyebrow cv-mono" data-rv>( AI-first software studio · Dehradun, India )</div>
           <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="ser">software</span> your<br /><span className="hl">business</span> runs on.</h1>
-          <p className="cv-hero-sub" data-rv data-d="2">The core software enterprises run on — ERPs, internal systems and e-commerce — bringing traditional businesses into the AI era. Heavily AI-assisted, owned end to end.</p>
+          <p className="cv-hero-sub" data-rv data-d="2">The core software enterprises run on — ERPs, internal systems and e-commerce. Heavily AI-assisted, owned end to end.</p>
           <div className="cv-hero-cta" data-rv data-d="3">
             <Link to="/contact" className="cv-btn">Start a project</Link>
             <a href="#work" className="cv-btn alt">See the work</a>
           </div>
         </div>
         <div className="cv-hero-art" ref={heroArt}>
-          <img className="cv-eng nat" src="/revamp/colosseum.jpg" alt="Classical engraving of the Colosseum, Rome" />
-          <img className="cv-eng cv-eng-orange blue" src="/revamp/colosseum.jpg" alt="" aria-hidden="true" />
+          <img className="cv-eng nat" src="/revamp/hero.webp" alt="Engraving of Minerva, goddess of wisdom, holding a glowing network sphere beside an owl" />
+          <img className="cv-eng cv-eng-orange blue" src="/revamp/hero.webp" alt="" aria-hidden="true" />
         </div>
         <div className="cv-scrollcue cv-mono" aria-hidden>↓ scroll</div>
       </header>
