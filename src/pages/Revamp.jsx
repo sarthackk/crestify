@@ -98,6 +98,25 @@ const CSS = `
 .cv-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); }
 .cv-hero-art .blue { -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(100deg, #000 0%, transparent 30%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%); mask-composite: intersect; opacity: 0.85; }
+
+/* hero illustration framed as an engraving plate */
+.cv-hero-plate { position: relative; margin-top: clamp(16px, 3vw, 34px); border-top: 1px solid var(--line-2); }
+.cv-plate-head, .cv-plate-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px var(--pad); }
+.cv-plate-head { border-bottom: 1px solid var(--line); }
+.cv-plate-foot { border-top: 1px solid var(--line); }
+.cv-plate-head .cv-mono, .cv-plate-foot .cv-mono, .cv-plate-head > span, .cv-plate-foot > span { color: var(--ink-3); }
+.cv-plate-mid { color: var(--ink-2) !important; }
+.cv-plate-scroll { display: inline-block; animation: cv-nudge 1.8s ease-in-out infinite; }
+@keyframes cv-nudge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)} }
+/* construction guide lines down the content edges */
+.cv-hero-art::before, .cv-hero-art::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); z-index: 3; }
+.cv-hero-art::before { left: var(--pad); }
+.cv-hero-art::after { right: var(--pad); }
+/* vertical margin labels */
+.cv-plate-side { position: absolute; top: 50%; writing-mode: vertical-rl; text-orientation: mixed; color: var(--ink-3); letter-spacing: 0.26em; font-size: 10px; z-index: 4; }
+.cv-plate-side.l { left: 12px; transform: translateY(-50%) rotate(180deg); }
+.cv-plate-side.r { right: 12px; transform: translateY(-50%); }
+@media (max-width: 760px) { .cv-plate-mid { display: none; } .cv-plate-side { display: none; } .cv-hero-art::before { left: 10px; } .cv-hero-art::after { right: 10px; } }
 .cv-scrollcue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 3; }
 
 /* SECTION */
@@ -312,11 +331,23 @@ export default function Revamp() {
             <a href="#work" className="cv-btn alt">See the work</a>
           </div>
         </div>
-        <div className="cv-hero-art" ref={heroArt}>
-          <img className="cv-eng nat" src="/revamp/hero.webp" alt="Engraving of Minerva, goddess of wisdom, holding a glowing network sphere beside an owl" />
-          <img className="cv-eng cv-eng-orange blue" src="/revamp/hero.webp" alt="" aria-hidden="true" />
+        <div className="cv-hero-plate" data-rv data-d="2">
+          <div className="cv-plate-head cv-mono">
+            <span>Fig. I</span>
+            <span className="cv-plate-mid">Minerva — the wisdom of systems</span>
+            <span>MMXXIII</span>
+          </div>
+          <div className="cv-hero-art" ref={heroArt}>
+            <img className="cv-eng nat" src="/revamp/hero.webp" alt="Engraving of Minerva, goddess of wisdom, holding a glowing network sphere beside an owl" />
+            <img className="cv-eng cv-eng-orange blue" src="/revamp/hero.webp" alt="" aria-hidden="true" />
+            <span className="cv-plate-side l">Antiquity</span>
+            <span className="cv-plate-side r">Intelligence</span>
+          </div>
+          <div className="cv-plate-foot cv-mono">
+            <span>The intelligence of antiquity — the systems of tomorrow.</span>
+            <span aria-hidden><span className="cv-plate-scroll">Scroll ↓</span></span>
+          </div>
         </div>
-        <div className="cv-scrollcue cv-mono" aria-hidden>↓ scroll</div>
       </header>
 
       {/* WHAT WE DO */}
