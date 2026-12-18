@@ -21,7 +21,7 @@ const CSS = `
   --ink-3:   #9D998D;
   --line:    #DBD8CE;
   --line-2:  #CBC7BA;
-  --blue:    #3A2DE8;
+  --orange:  #FF4D1F;
   --dot:     #D6D3C7;
   --serif:   'Fraunces', Georgia, serif;
   --sans:    'Archivo', system-ui, sans-serif;
@@ -42,7 +42,7 @@ const CSS = `
   overflow-x: hidden;
 }
 .cv *, .cv *::before, .cv *::after { box-sizing: border-box; margin: 0; padding: 0; }
-.cv ::selection { background: var(--blue); color: #fff; }
+.cv ::selection { background: var(--orange); color: #fff; }
 .cv a { text-decoration: none; }
 .cv a:not(.cv-btn) { color: inherit; }
 .cv-wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
@@ -58,11 +58,11 @@ const CSS = `
 .cv-mono { font-family: var(--label); font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
 .cv-serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
 .cv-g { color: var(--ink-3); }
-.cv-blue { color: var(--blue); }
+.cv-orange { color: var(--orange); }
 
 /* engraving blend — ink dissolves into the paper via multiply */
 .cv-eng { display: block; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.06) brightness(1.03); }
-.cv-eng-blue { filter: grayscale(1) sepia(1) hue-rotate(203deg) saturate(3.4) contrast(1.02) brightness(1.02); }
+.cv-eng-orange { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-14deg) brightness(1.04) contrast(1.02); }
 
 /* NAV */
 .cv-nav { position: sticky; top: 0; z-index: 50; background: rgba(243,241,235,0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -70,26 +70,26 @@ const CSS = `
 .cv-brand { font-family: var(--serif); font-size: 21px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 9px; }
 .cv-brand b { font-weight: 500; }
 .cv-mark { width: 16px; height: 16px; position: relative; flex-shrink: 0; }
-.cv-mark::before, .cv-mark::after { content: ''; position: absolute; background: var(--blue); }
+.cv-mark::before, .cv-mark::after { content: ''; position: absolute; background: var(--orange); }
 .cv-mark::before { inset: 0 45% 0 45%; } .cv-mark::after { inset: 45% 0 45% 0; }
 .cv-nav-links { display: flex; gap: 26px; }
 .cv-nav-links a { font-size: 14px; color: var(--ink-2); transition: color 0.3s var(--ease); }
 .cv-nav-links a:hover { color: var(--ink); }
 .cv-btn { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); cursor: pointer; padding: 11px 20px; border-radius: 7px; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.4s var(--ease), background 0.3s var(--ease); white-space: nowrap; }
-.cv-btn:hover { transform: translateY(-2px); background: var(--blue); border-color: var(--blue); }
+.cv-btn:hover { transform: translateY(-2px); background: var(--orange); border-color: var(--orange); }
 .cv-btn.alt { background: transparent; color: var(--ink); }
 .cv-btn.alt:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); }
 @media (max-width: 820px) { .cv-nav-links { display: none; } }
 
 /* HERO */
 .cv-hero { position: relative; min-height: 96vh; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(48px, 7vw, 92px); overflow: hidden; }
-.cv-hero-inner { position: relative; z-index: 2; text-align: center; max-width: 960px; margin: 0 auto; padding: 0 var(--pad); }
-.cv-eyebrow { margin-bottom: clamp(24px, 3.5vw, 36px); }
-.cv-h1 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; font-size: clamp(40px, 6.6vw, 92px); line-height: 0.9; letter-spacing: -0.025em; }
+.cv-hero-inner { position: relative; z-index: 2; text-align: center; max-width: 1060px; margin: 0 auto; padding: 0 var(--pad); }
+.cv-eyebrow { margin-bottom: clamp(22px, 3vw, 32px); }
+.cv-h1 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; font-size: clamp(38px, 5.7vw, 78px); line-height: 0.92; letter-spacing: -0.02em; }
 .cv-h1 .cv-g { color: var(--ink-3); }
 .cv-hero-sub { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 2vw, 25px); color: var(--ink-2); max-width: 40ch; margin: clamp(22px,3vw,30px) auto 0; line-height: 1.5; letter-spacing: -0.01em; }
 .cv-hero-cta { margin-top: clamp(28px, 3.5vw, 40px); display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.cv-hero-art { position: absolute; left: 0; right: 0; bottom: 0; height: 43%; z-index: 1; pointer-events: none; }
+.cv-hero-art { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1; pointer-events: none; }
 .cv-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); }
 .cv-hero-art .blue { -webkit-mask-image: linear-gradient(105deg, #000 6%, transparent 46%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(105deg, #000 6%, transparent 46%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%); mask-composite: intersect; }
@@ -110,10 +110,43 @@ const CSS = `
 .cv-card:last-child { border-right: none; }
 .cv-card:hover { background: var(--paper-2); }
 .cv-card .cv-cn { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: auto; letter-spacing: 0.02em; }
-.cv-card .cv-cn b { color: var(--blue); font-weight: 400; }
+.cv-card .cv-cn b { color: var(--orange); font-weight: 400; }
 .cv-card .cv-ct { font-family: var(--serif); font-size: clamp(23px, 2.4vw, 30px); letter-spacing: -0.02em; margin-top: clamp(40px,6vw,80px); }
 .cv-card .cv-cd { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin-top: 12px; }
 @media (max-width: 760px) { .cv-do-head { grid-template-columns: 1fr; } .cv-cards { grid-template-columns: 1fr; } .cv-card { border-right: none; border-bottom: 1px solid var(--line); } .cv-card:last-child { border-bottom: none; } }
+
+/* services list */
+.cv-svc-list { border-top: 1px solid var(--line); }
+.cv-svc-row { display: grid; grid-template-columns: 64px 1fr 1.15fr; gap: clamp(16px,3vw,48px); align-items: baseline; padding: clamp(24px,3vw,38px) 0; border-bottom: 1px solid var(--line); transition: padding-left 0.4s var(--ease), background 0.4s var(--ease); }
+.cv-svc-row:hover { padding-left: 14px; background: linear-gradient(to right, var(--paper-2), transparent 70%); }
+.cv-svc-n b { color: var(--orange); font-weight: 600; }
+.cv-svc-t { font-family: var(--serif); font-size: clamp(23px,2.8vw,36px); letter-spacing: -0.02em; line-height: 1.05; }
+.cv-svc-d { font-size: 15px; color: var(--ink-2); line-height: 1.65; max-width: 48ch; }
+@media (max-width:760px){ .cv-svc-row { grid-template-columns: 1fr; gap: 8px; } }
+
+/* work grid */
+.cv-work { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px,2vw,24px); }
+.cv-work-card { display: block; border: 1px solid var(--line-2); overflow: hidden; background: var(--paper); transition: transform 0.6s var(--ease), border-color 0.4s var(--ease); }
+.cv-work-card:hover { transform: translateY(-6px); border-color: var(--ink-3); }
+.cv-work-shot { aspect-ratio: 16/11; overflow: hidden; background: #e7e5dd; }
+.cv-work-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); filter: saturate(0.96); }
+.cv-work-card:hover .cv-work-shot img { transform: scale(1.04); }
+.cv-work-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 18px 20px; border-top: 1px solid var(--line); }
+.cv-work-meta .wn { font-family: var(--serif); font-size: clamp(20px,2vw,25px); letter-spacing: -0.015em; }
+.cv-work-meta .ws { font-family: var(--label); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-top: 5px; }
+.cv-work-meta .wr { font-family: var(--label); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 860px) { .cv-work { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .cv-work { grid-template-columns: 1fr; } }
+
+/* team */
+.cv-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px,2vw,24px); }
+.cv-person { }
+.cv-person .ph { aspect-ratio: 1/1; overflow: hidden; background: #e7e5dd; border: 1px solid var(--line-2); }
+.cv-person .ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.25) saturate(0.95); transition: filter 0.5s var(--ease), transform 1s var(--ease); }
+.cv-person:hover .ph img { filter: none; transform: scale(1.03); }
+.cv-person .pn { font-family: var(--serif); font-size: 20px; letter-spacing: -0.015em; margin-top: 16px; }
+.cv-person .pr { font-family: var(--label); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin-top: 6px; }
+@media (max-width: 760px) { .cv-team { grid-template-columns: 1fr 1fr; } }
 
 /* statement */
 .cv-statement { position: relative; }
@@ -121,14 +154,14 @@ const CSS = `
 .cv-lead { font-family: var(--sans); font-weight: 800; text-transform: uppercase; font-size: clamp(22px, 2.8vw, 38px); letter-spacing: -0.015em; line-height: 1; margin-bottom: 16px; }
 .cv-ssent { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 50px); line-height: 1.14; letter-spacing: -0.02em; }
 .cv-fig { position: relative; aspect-ratio: 3/4.2; }
-.cv-fig .blk { position: absolute; left: 10%; top: 8%; width: 74%; height: 80%; background: var(--blue); }
+.cv-fig .blk { position: absolute; left: 10%; top: 8%; width: 74%; height: 80%; background: var(--orange); }
 .cv-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 @media (max-width: 820px) { .cv-statement-grid { grid-template-columns: 1fr; } .cv-fig { max-width: 300px; margin: 0 auto; } }
 
 /* proof */
 .cv-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px,3vw,40px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(40px,5vw,64px) 0; }
 .cv-stat .n { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.03em; }
-.cv-stat .n em { font-style: normal; color: var(--blue); }
+.cv-stat .n em { font-style: normal; color: var(--orange); }
 .cv-stat .l { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--ink-2); margin-top: 16px; letter-spacing: 0.03em; }
 @media (max-width: 680px) { .cv-proof { grid-template-columns: 1fr 1fr; gap: 36px 24px; } }
 
@@ -179,24 +212,36 @@ const CSS = `
 }
 `;
 
-/* placeholder data — swap for real content */
-const CARDS = [
-  { n: '01', t: 'Strategy', d: 'We shape what to build and why — the product thesis, the system, the sharpest version of the idea.' },
-  { n: '02', t: 'Design & Build', d: 'Interfaces and software, designed and engineered end to end by the people who ship them.' },
-  { n: '03', t: 'Applied AI', d: 'Agents, automations and AI features that do real work in production — not demos.' },
+/* real homepage data */
+const SERVICES = [
+  { n: '01', t: 'Solution Architecture', d: 'We step in before anything gets built — defining the structure, system logic and technical foundation your product needs to scale.' },
+  { n: '02', t: 'MVP Development',        d: 'The first version, right — not just fast. An MVP with clean foundations that can evolve into a real product.' },
+  { n: '03', t: 'SaaS & Web Apps',        d: 'Full-scale web products for real users, real complexity and long-term growth — from internal dashboards to customer platforms.' },
+  { n: '04', t: 'Mobile Applications',    d: 'Apps that feel smooth, intuitive and stable — designed and built for real usage, not just app-store presence.' },
+  { n: '05', t: 'Internal Tools',         d: 'Operational software that removes friction and gives visibility — dashboards, automations and role-based systems.' },
 ];
 
 const STATS = [
-  { n: '50+',  l: 'Products shipped' },
-  { n: '92%',  l: 'Client retention' },
-  { n: '11+',  l: 'Industries' },
-  { n: '2yr+', l: 'Operating' },
+  { n: '50+', l: 'Products shipped' },
+  { n: '92%', l: 'Client retention' },
+  { n: '2+',  l: 'Years operating' },
+  { n: '11+', l: 'Industries served' },
 ];
 
-const POSTERS = [
-  { ink: false, art: '/revamp/colosseum.jpg', x: 'Studio', t: 'Built to outlast the trend cycle.', d: 'Approach' },
-  { ink: true,  art: '/revamp/figure.jpg',    x: 'Intelligence', t: 'Systems with judgement, not just output.', d: 'Applied AI' },
-  { ink: false, art: '/revamp/arch.jpg',       x: 'Craft', t: 'Engineering as a first principle.', d: 'Build' },
+const WORK = [
+  { nm: 'Giva',               sector: 'Jewellery · E-commerce',       res: 'Multi-store · Live', img: '/giva-store.png',      href: 'https://giva.co' },
+  { nm: "Haldiram's UK",      sector: 'Retail · E-commerce',          res: 'Live',               img: '/haldiram-retail.jpg', href: 'https://myhaldirams.uk' },
+  { nm: 'Mockzy',             sector: 'AI Product',                   res: 'Live · Paying',      img: '/mockzy.png',          to: '/work/mockzy' },
+  { nm: 'Art of Motorcycles', sector: 'Motorcycle Parts · E-commerce', res: 'Live',              img: '/artofmotorcycles.png', href: 'https://artofmotorcycles.co' },
+  { nm: 'James Aston',        sector: 'Fashion · E-commerce',         res: 'Live',               img: '/jamesaston.png',      href: 'https://jamesaston.in' },
+  { nm: 'Galli',              sector: 'Streetwear · E-commerce',      res: 'Live',               img: '/galli.png',           href: 'https://galli.co.in' },
+];
+
+const TEAM = [
+  { nm: 'Sarthak Tiwari',  rl: 'Founder · Your prime POC', img: '/sarthak .jpeg' },
+  { nm: 'Aditya Pati',     rl: 'Head of AI',               img: '/aditya-pati.jpg' },
+  { nm: 'Amit Bhatia',     rl: 'Head of Design',           img: '/amit-bhatia.jpg' },
+  { nm: 'Aditya Tripathi', rl: 'Operations · PM',          img: '/aditya.jpeg' },
 ];
 
 export default function Revamp() {
@@ -236,29 +281,29 @@ export default function Revamp() {
         <div className="cv-nav-in">
           <a href="/revamp" className="cv-brand"><span className="cv-mark" /><b>Crestify</b></a>
           <div className="cv-nav-links">
-            <a href="#studio">Studio</a>
+            <a href="#studio">Services</a>
             <a href="#work">Work</a>
-            <a href="#approach">Approach</a>
-            <a href="#journal">Journal</a>
+            <a href="#team">Team</a>
+            <Link to="/about">About</Link>
           </div>
-          <Link to="/contact" className="cv-btn">Book a call</Link>
+          <Link to="/contact" className="cv-btn">Start a project</Link>
         </div>
       </nav>
 
       {/* HERO */}
       <header className="cv-hero">
         <div className="cv-hero-inner">
-          <div className="cv-eyebrow cv-mono" data-rv>( Crestify — an AI-first product studio )</div>
-          <h1 className="cv-h1" data-rv data-d="1">We build<br /><span className="cv-g">intelligent</span> products.</h1>
-          <p className="cv-hero-sub" data-rv data-d="2">Strategy, design and engineering for the software and AI systems modern companies run on — shaped by the people who ship them.</p>
+          <div className="cv-eyebrow cv-mono" data-rv>( Founder-led execution studio · Dehradun, India )</div>
+          <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="cv-g">software</span> your<br />business runs on.</h1>
+          <p className="cv-hero-sub" data-rv data-d="2">E-commerce systems, software platforms and embedded teams — built by founders, owned end to end. No juniors, no handoffs, no agencies playing middle-man.</p>
           <div className="cv-hero-cta" data-rv data-d="3">
-            <Link to="/contact" className="cv-btn">Book a call</Link>
+            <Link to="/contact" className="cv-btn">Start a project</Link>
             <a href="#work" className="cv-btn alt">See the work</a>
           </div>
         </div>
         <div className="cv-hero-art" ref={heroArt}>
           <img className="cv-eng nat" src="/revamp/colosseum.jpg" alt="Classical engraving of the Colosseum, Rome" />
-          <img className="cv-eng cv-eng-blue blue" src="/revamp/colosseum.jpg" alt="" aria-hidden="true" />
+          <img className="cv-eng cv-eng-orange blue" src="/revamp/colosseum.jpg" alt="" aria-hidden="true" />
         </div>
         <div className="cv-scrollcue cv-mono" aria-hidden>↓ scroll</div>
       </header>
@@ -268,17 +313,17 @@ export default function Revamp() {
         <div className="cv-wrap">
           <div className="cv-do-head">
             <div>
-              <div className="cv-kick cv-mono" data-rv>( What we do )</div>
-              <h2 className="cv-h2" data-rv data-d="1">Products that think,<br />systems that <span className="cv-g">ship.</span></h2>
+              <div className="cv-kick cv-mono" data-rv>( What we build )</div>
+              <h2 className="cv-h2" data-rv data-d="1">Five services,<br />all <span className="cv-g">founder-led.</span></h2>
             </div>
-            <p data-rv data-d="2">An AI-first studio built for companies that want to move. We take the ambiguous idea and return a working product — strategy, craft and intelligence under one roof.</p>
+            <p data-rv data-d="2">E-commerce systems, software platforms and embedded teams. We take the ambiguous idea and return a working product — owned end to end by the people who ship it.</p>
           </div>
-          <div className="cv-cards" data-rv>
-            {CARDS.map(c => (
-              <div className="cv-card" key={c.n}>
-                <div className="cv-cn"><b>{c.n}</b> / {c.t}</div>
-                <div className="cv-ct">{c.t}</div>
-                <div className="cv-cd">{c.d}</div>
+          <div className="cv-svc-list">
+            {SERVICES.map(s => (
+              <div className="cv-svc-row" key={s.n} data-rv>
+                <div className="cv-svc-n cv-mono"><b>{s.n}</b></div>
+                <div className="cv-svc-t">{s.t}</div>
+                <div className="cv-svc-d">{s.d}</div>
               </div>
             ))}
           </div>
@@ -290,7 +335,7 @@ export default function Revamp() {
         <div className="cv-wrap cv-statement-grid">
           <div data-rv>
             <div className="cv-lead">Crestify</div>
-            <p className="cv-ssent">unifies <span className="cv-blue">strategy</span>, design, engineering and <span className="cv-blue">applied&nbsp;AI</span> into one studio that turns ambiguous ideas into software people actually run on.</p>
+            <p className="cv-ssent">builds <span className="cv-orange">e-commerce systems</span>, software platforms and <span className="cv-orange">embedded teams</span> — founder-led, owned end to end, and built to last. No juniors, no agencies playing middle-man.</p>
           </div>
           <div className="cv-fig" data-rv data-d="1">
             <div className="blk" />
@@ -313,22 +358,51 @@ export default function Revamp() {
         </div>
       </section>
 
-      {/* POSTERS / WORK */}
+      {/* SELECTED WORK */}
       <section className="cv-sec" style={{ paddingTop: 0 }} id="work">
         <div className="cv-wrap">
           <div className="cv-do-head">
             <div>
               <div className="cv-kick cv-mono" data-rv>( Selected work )</div>
-              <h2 className="cv-h2" data-rv data-d="1">Things we've built,<br />still <span className="cv-g">running.</span></h2>
+              <h2 className="cv-h2" data-rv data-d="1">Built. Shipped.<br /><span className="cv-g">Still live.</span></h2>
             </div>
-            <p data-rv data-d="2">A studio is only as good as what it ships. A selection of products, platforms and systems — placeholders for now, real case studies to follow.</p>
+            <p data-rv data-d="2">A studio is only as good as what it ships. A selection of products and platforms we own end to end — click any to visit it live.</p>
           </div>
-          <div className="cv-posters">
-            {POSTERS.map((p, i) => (
-              <div className={`cv-poster ${p.ink ? 'ink' : ''}`} key={i} data-rv data-d={(i % 3) + 1}>
-                <div className="cv-poster-art"><img className={p.ink ? '' : 'cv-eng'} src={p.art} alt="" /></div>
-                <div className="cv-poster-top"><span className="pm">Crestify</span><span className="px">{p.x}</span></div>
-                <div className="cv-poster-cap"><div className="pt">{p.t}</div><div className="pd">{p.d}</div></div>
+          <div className="cv-work">
+            {WORK.map((p, i) => {
+              const inner = (
+                <>
+                  <div className="cv-work-shot"><img src={p.img} alt={`${p.nm} — ${p.sector}`} loading="lazy" /></div>
+                  <div className="cv-work-meta">
+                    <div><div className="wn">{p.nm}</div><div className="ws">{p.sector}</div></div>
+                    <div className="wr">{p.res}</div>
+                  </div>
+                </>
+              );
+              return p.to
+                ? <Link className="cv-work-card" to={p.to} key={p.nm} data-rv data-d={(i % 3) + 1}>{inner}</Link>
+                : <a className="cv-work-card" href={p.href} target="_blank" rel="noopener noreferrer" key={p.nm} data-rv data-d={(i % 3) + 1}>{inner}</a>;
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* TEAM */}
+      <section className="cv-sec" style={{ background: 'var(--paper-2)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }} id="team">
+        <div className="cv-wrap">
+          <div className="cv-do-head">
+            <div>
+              <div className="cv-kick cv-mono" data-rv>( The team )</div>
+              <h2 className="cv-h2" data-rv data-d="1">Small team,<br /><span className="cv-g">senior hands.</span></h2>
+            </div>
+            <p data-rv data-d="2">You work directly with the people writing the code and shaping the design — no juniors, no handoffs, no middle-man.</p>
+          </div>
+          <div className="cv-team">
+            {TEAM.map((p, i) => (
+              <div className="cv-person" key={p.nm} data-rv data-d={(i % 4) + 1}>
+                <div className="ph"><img src={p.img} alt={p.nm} loading="lazy" /></div>
+                <div className="pn">{p.nm}</div>
+                <div className="pr">{p.rl}</div>
               </div>
             ))}
           </div>
@@ -337,7 +411,7 @@ export default function Revamp() {
 
       {/* CTA */}
       <section className="cv-sec cv-cta" style={{ borderTop: '1px solid var(--line)' }} id="journal">
-        <div className="cv-cta-art" aria-hidden><img className="cv-eng cv-eng-blue" src="/revamp/arch.jpg" alt="" /></div>
+        <div className="cv-cta-art" aria-hidden><img className="cv-eng cv-eng-orange" src="/revamp/arch.jpg" alt="" /></div>
         <div className="cv-wrap">
           <div className="cv-cta-in">
             <div className="cv-kick cv-mono" data-rv>( Let's build )</div>
@@ -357,7 +431,7 @@ export default function Revamp() {
           <div className="cv-foot-top">
             <div style={{ maxWidth: '34ch' }}>
               <div className="cv-brand" style={{ fontSize: 24, marginBottom: 12 }}><span className="cv-mark" /><b>Crestify</b></div>
-              <p style={{ fontSize: 14, color: 'var(--ink-2)', lineHeight: 1.6 }}>An AI-first product studio. Strategy, design, engineering and applied AI, owned end to end.</p>
+              <p style={{ fontSize: 14, color: 'var(--ink-2)', lineHeight: 1.6 }}>A founder-led execution studio. E-commerce systems, software platforms and embedded teams, owned end to end.</p>
             </div>
             <div className="cv-foot-links">
               <div className="cv-foot-col">
