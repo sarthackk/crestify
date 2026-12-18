@@ -219,11 +219,17 @@ const CSS = `
 
 /* real homepage data */
 const SERVICES = [
-  { n: '01', t: 'Solution Architecture', d: 'We step in before anything gets built — defining the structure, system logic and technical foundation your product needs to scale.' },
-  { n: '02', t: 'MVP Development',        d: 'The first version, right — not just fast. An MVP with clean foundations that can evolve into a real product.' },
-  { n: '03', t: 'SaaS & Web Apps',        d: 'Full-scale web products for real users, real complexity and long-term growth — from internal dashboards to customer platforms.' },
-  { n: '04', t: 'Mobile Applications',    d: 'Apps that feel smooth, intuitive and stable — designed and built for real usage, not just app-store presence.' },
-  { n: '05', t: 'Internal Tools',         d: 'Operational software that removes friction and gives visibility — dashboards, automations and role-based systems.' },
+  { n: '01', t: 'ERP & Core Software',       d: "The core software an enterprise runs on — built from scratch or modernising what's already there, with AI woven through it." },
+  { n: '02', t: 'Internal Tools on Your ERP', d: 'Dashboards, automations and internal systems layered on top of traditional ERPs like Marg, Tally and SAP.' },
+  { n: '03', t: 'Mobile & Web Applications',  d: 'Customer-facing apps and platforms — mobile and web — built for real usage, reliability and scale.' },
+  { n: '04', t: 'E-commerce',                 d: 'High-performing stores and commerce systems for brands that sell — Shopify and fully custom builds.' },
+  { n: '05', t: 'Applied AI & Workflows',     d: 'AI features, agents and automations in production — plus the AI-assisted workflows that let us ship faster.' },
+];
+
+const AI_POINTS = [
+  { k: '↳ Delivery',   t: 'AI-assisted', d: 'Workflows that compress months of build into weeks — without giving up craft.' },
+  { k: '↳ Product',    t: 'AI inside',   d: 'Agents, copilots and AI features built into the software we ship.' },
+  { k: '↳ Operations', t: 'Automated',   d: 'The busywork runs itself — quietly, reliably, at scale.' },
 ];
 
 const STATS = [
@@ -234,12 +240,12 @@ const STATS = [
 ];
 
 const WORK = [
-  { nm: 'Giva',               sector: 'Jewellery · E-commerce',       res: 'Multi-store · Live', img: '/giva-store.png',      href: 'https://giva.co' },
-  { nm: "Haldiram's UK",      sector: 'Retail · E-commerce',          res: 'Live',               img: '/haldiram-retail.jpg', href: 'https://myhaldirams.uk' },
-  { nm: 'Mockzy',             sector: 'AI Product',                   res: 'Live · Paying',      img: '/mockzy.png',          to: '/work/mockzy' },
-  { nm: 'Art of Motorcycles', sector: 'Motorcycle Parts · E-commerce', res: 'Live',              img: '/artofmotorcycles.png', href: 'https://artofmotorcycles.co' },
-  { nm: 'James Aston',        sector: 'Fashion · E-commerce',         res: 'Live',               img: '/jamesaston.png',      href: 'https://jamesaston.in' },
-  { nm: 'Galli',              sector: 'Streetwear · E-commerce',      res: 'Live',               img: '/galli.png',           href: 'https://galli.co.in' },
+  { nm: 'Eatops',       sector: 'Café ERP · Software',    res: 'Live',          img: '/eatops.png',          href: 'https://eatops.co' },
+  { nm: 'Mockzy',       sector: 'AI Product',             res: 'Live · Paying', img: '/mockzy.png',          to: '/work/mockzy' },
+  { nm: 'Giva',         sector: 'Jewellery · E-commerce', res: 'Multi-store · Live', img: '/giva-store.png', href: 'https://giva.co' },
+  { nm: "Haldiram's UK", sector: 'Retail · E-commerce',   res: 'Live',          img: '/haldiram-retail.jpg', href: 'https://myhaldirams.uk' },
+  { nm: 'Quickhunt',    sector: 'SaaS · Product',         res: 'Signups ↑',     img: '/quickhunt.png',       to: '/work/quickhunt' },
+  { nm: 'Galli',        sector: 'Streetwear · E-commerce', res: 'Live',         img: '/galli.png',           href: 'https://galli.co.in' },
 ];
 
 const TEAM = [
@@ -298,9 +304,9 @@ export default function Revamp() {
       {/* HERO */}
       <header className="cv-hero">
         <div className="cv-hero-inner">
-          <div className="cv-eyebrow cv-mono" data-rv>( Founder-led execution studio · Dehradun, India )</div>
+          <div className="cv-eyebrow cv-mono" data-rv>( AI-first software studio · Dehradun, India )</div>
           <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="ser">software</span> your<br /><span className="hl">business</span> runs on.</h1>
-          <p className="cv-hero-sub" data-rv data-d="2">E-commerce systems, software platforms and embedded teams — built by founders, owned end to end. No juniors, no handoffs, no agencies playing middle-man.</p>
+          <p className="cv-hero-sub" data-rv data-d="2">The core software enterprises run on — ERPs, internal systems and e-commerce — bringing traditional businesses into the AI era. Heavily AI-assisted, owned end to end.</p>
           <div className="cv-hero-cta" data-rv data-d="3">
             <Link to="/contact" className="cv-btn">Start a project</Link>
             <a href="#work" className="cv-btn alt">See the work</a>
@@ -319,9 +325,9 @@ export default function Revamp() {
           <div className="cv-do-head">
             <div>
               <div className="cv-kick cv-mono" data-rv>( What we build )</div>
-              <h2 className="cv-h2" data-rv data-d="1">Five services,<br />all <span className="cv-g">founder-led.</span></h2>
+              <h2 className="cv-h2" data-rv data-d="1">Core software,<br />and <span className="cv-g">commerce.</span></h2>
             </div>
-            <p data-rv data-d="2">E-commerce systems, software platforms and embedded teams. We take the ambiguous idea and return a working product — owned end to end by the people who ship it.</p>
+            <p data-rv data-d="2">Two things we're great at: the core software an enterprise runs on — ERPs, internal systems and apps — and the e-commerce that sells. Both, AI-first.</p>
           </div>
           <div className="cv-svc-list">
             {SERVICES.map(s => (
@@ -340,11 +346,33 @@ export default function Revamp() {
         <div className="cv-wrap cv-statement-grid">
           <div data-rv>
             <div className="cv-lead">Crestify</div>
-            <p className="cv-ssent">builds <span className="cv-orange">e-commerce systems</span>, software platforms and <span className="cv-orange">embedded teams</span> — founder-led, owned end to end, and built to last. No juniors, no agencies playing middle-man.</p>
+            <p className="cv-ssent">is an <span className="cv-orange">AI-first</span> software studio. We build the core software enterprises run on — <span className="cv-orange">ERPs</span>, internal systems and e-commerce — bringing traditional businesses into the modern, AI-driven era.</p>
           </div>
           <div className="cv-fig" data-rv data-d="1">
             <div className="blk" />
             <img className="cv-eng" src="/revamp/figure.jpg" alt="Classical engraving of a figure" />
+          </div>
+        </div>
+      </section>
+
+      {/* AI-FIRST */}
+      <section className="cv-sec" id="ai">
+        <div className="cv-wrap">
+          <div className="cv-do-head">
+            <div>
+              <div className="cv-kick cv-mono" data-rv>( AI-first )</div>
+              <h2 className="cv-h2" data-rv data-d="1">Built with <span className="cv-g">AI at the core.</span></h2>
+            </div>
+            <p data-rv data-d="2">We're heavily AI-assisted. The workflows we've built let a small, senior team ship enterprise software at a pace a traditional studio can't match — without giving up craft.</p>
+          </div>
+          <div className="cv-cards" data-rv>
+            {AI_POINTS.map(p => (
+              <div className="cv-card" key={p.t}>
+                <div className="cv-cn">{p.k}</div>
+                <div className="cv-ct">{p.t}</div>
+                <div className="cv-cd">{p.d}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -420,8 +448,8 @@ export default function Revamp() {
         <div className="cv-wrap">
           <div className="cv-cta-in">
             <div className="cv-kick cv-mono" data-rv>( Let's build )</div>
-            <h2 className="cv-cta-h" data-rv data-d="1">Build something<br />that <span className="cv-g">lasts.</span></h2>
-            <p className="cv-cta-sub" data-rv data-d="2">Tell us what you're building. We'll come back with a point of view, a plan and a fixed price — no pitch deck.</p>
+            <h2 className="cv-cta-h" data-rv data-d="1">Bring your business<br />into the <span className="cv-g">AI era.</span></h2>
+            <p className="cv-cta-sub" data-rv data-d="2">Tell us what you're running on today. We'll come back with a point of view, a plan and a fixed price — no pitch deck.</p>
             <div className="cv-cta-btns" data-rv data-d="3">
               <Link to="/contact" className="cv-btn">Start a project</Link>
               <a href="https://wa.me/919820611285" target="_blank" rel="noopener noreferrer" className="cv-btn alt">WhatsApp us</a>
