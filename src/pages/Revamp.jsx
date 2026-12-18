@@ -196,7 +196,7 @@ const CSS = `
 .cv-fig { position: relative; aspect-ratio: 3/4.2; }
 .cv-fig .blk { position: absolute; left: 10%; top: 8%; width: 74%; height: 80%; background: var(--orange); }
 .cv-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-@media (max-width: 820px) { .cv-statement-grid { grid-template-columns: 1fr; } .cv-fig { max-width: 300px; margin: 0 auto; } }
+@media (max-width: 820px) { .cv-statement-grid { grid-template-columns: 1fr; } .cv-fig { width: min(300px, 72vw); margin: 0 auto; } }
 
 /* proof */
 .cv-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px,3vw,40px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(40px,5vw,64px) 0; }
@@ -412,12 +412,8 @@ export default function Revamp() {
             <p className="cv-ssent">is an <span className="cv-orange">AI-first</span> software studio. We build the core software enterprises run on — <span className="cv-orange">ERPs</span>, internal systems and e-commerce — bringing traditional businesses into the modern, AI-driven era.</p>
           </div>
           <div className="cv-fig" data-rv data-d="1">
-            <div className="cv-ph" style={{ position: 'absolute', inset: 0 }}>
-              <div className="cv-ph-plus">+</div>
-              <div className="cv-ph-k">Illustration · Fig. II</div>
-              <div className="cv-ph-t">Minerva, standing</div>
-              <div className="cv-ph-s">Portrait 3:4 · holding a tablet</div>
-            </div>
+            <div className="blk" />
+            <img className="cv-eng" src="/revamp/figure.webp" alt="Engraving of Minerva standing with a spear, holding a dashboard tablet, an owl at her feet" />
           </div>
         </div>
       </section>
