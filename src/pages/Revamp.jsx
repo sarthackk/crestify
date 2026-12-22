@@ -55,12 +55,21 @@ const CSS = `
 .cv-serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
 
 /* ─── HERO (dark blueprint blue) ─────────────────────────────── */
-.cv-hero { position: relative; background:
+.cv-hero { position: relative; min-height: 96vh; display: flex; flex-direction: column; background:
     radial-gradient(ellipse 80% 60% at 50% 0%, var(--blue) 0%, var(--blue-deep) 42%, var(--blue-900) 100%);
   color: var(--on-blue); overflow: hidden; }
 .cv-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(241,233,211,0.09) 1px, transparent 1px); background-size: 26px 26px; z-index: 0; }
-.cv-hero > * { position: relative; z-index: 2; }
+  background-image: radial-gradient(rgba(241,233,211,0.09) 1px, transparent 1px); background-size: 26px 26px; z-index: 1; }
+.cv-hero > * { position: relative; z-index: 3; }
+.cv-hero-bg { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.cv-hero-bg img { width: 100%; height: 100%; object-fit: contain; object-position: center 58%;
+  filter: invert(1) brightness(1.3) sepia(1) saturate(0.4) hue-rotate(190deg); mix-blend-mode: screen; opacity: 0.3; }
+.cv-nav-pill { display: inline-flex; align-items: center; gap: 2px; background: rgba(241,233,211,0.07); border: 1px solid var(--line-b); border-radius: 999px; padding: 5px; }
+.cv-nav-pill a { font-size: 14px; color: var(--on-blue-2); padding: 7px 16px; border-radius: 999px; transition: color 0.3s var(--ease), background 0.3s var(--ease); }
+.cv-nav-pill a:hover { color: var(--on-blue); background: rgba(241,233,211,0.08); }
+@media (max-width: 880px) { .cv-nav-pill { display: none; } }
+.cv-badge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 8px 6px 16px; border: 1px solid var(--line-b); border-radius: 999px; background: rgba(241,233,211,0.06); font-size: 12.5px; color: var(--on-blue-2); margin-bottom: clamp(26px, 4vw, 40px); }
+.cv-badge .chip { background: var(--paper); color: var(--blue); font-weight: 700; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
 
 .cv-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--pad); max-width: var(--maxw); margin: 0 auto; position: relative; z-index: 3; }
 .cv-brand { font-family: var(--serif); font-size: 21px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 9px; color: var(--on-blue); }
@@ -85,7 +94,7 @@ const CSS = `
 .cv-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .cv-btn.ghost:hover { background: var(--paper-2); }
 
-.cv-hero-main { padding: clamp(28px, 5vw, 56px) var(--pad) 0; text-align: center; max-width: 1000px; margin: 0 auto; }
+.cv-hero-main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; max-width: 1000px; width: 100%; margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--pad); }
 .cv-hero-eyebrow { color: var(--on-blue-2); margin-bottom: clamp(26px, 4vw, 44px); display: inline-flex; align-items: center; gap: 9px; }
 .cv-hero-eyebrow .yc { color: var(--paper); font-weight: 700; }
 .cv-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 100px); line-height: 0.98; letter-spacing: -0.035em; color: var(--on-blue); }
@@ -94,10 +103,13 @@ const CSS = `
 .cv-hero-sub { font-size: clamp(15px, 1.5vw, 18px); color: var(--on-blue-2); max-width: 46ch; margin: clamp(22px, 3vw, 30px) auto 0; line-height: 1.6; }
 .cv-hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: clamp(28px, 3.5vw, 40px); flex-wrap: wrap; }
 
-/* hero engraving — light blueprint treatment on blue */
-.cv-hero-art { position: relative; width: 100%; max-width: 1100px; margin: clamp(24px, 4vw, 48px) auto 0; height: clamp(300px, 40vw, 520px); }
-.cv-hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
-  filter: invert(1) brightness(1.3) sepia(1) saturate(0.4) hue-rotate(190deg); mix-blend-mode: screen; opacity: 0.92; }
+/* dashboard / product mockup */
+.cv-dash { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); box-shadow: 0 34px 90px rgba(21,21,90,0.14); }
+.cv-dash-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--paper-2); }
+.cv-dash-dots { display: flex; gap: 6px; }
+.cv-dash-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.cv-dash-url { flex: 1; text-align: center; font-size: 12px; color: var(--ink-3); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; max-width: 320px; margin: 0 auto; }
+.cv-dash-img { width: 100%; display: block; }
 
 /* logo strip */
 .cv-logos { border-top: 1px solid var(--line-b); margin-top: clamp(20px, 3vw, 36px); }
@@ -269,7 +281,7 @@ export default function Revamp() {
       <header className="cv-hero">
         <nav className="cv-nav">
           <a href="/revamp" className="cv-brand"><span className="cv-mark" /><b>Crestify</b></a>
-          <div className="cv-nav-links">
+          <div className="cv-nav-pill">
             <a href="#studio">Services</a>
             <a href="#work">Work</a>
             <a href="#team">Team</a>
@@ -278,18 +290,18 @@ export default function Revamp() {
           <Link to="/contact" className="cv-btn light">Start a project</Link>
         </nav>
 
+        <div className="cv-hero-bg" aria-hidden>
+          <img src="/revamp/hero.webp" alt="" />
+        </div>
+
         <div className="cv-hero-main">
-          <div className="cv-hero-eyebrow cv-label" data-rv>AI-first software studio · Dehradun, India</div>
+          <div className="cv-badge" data-rv><span className="chip">AI-first</span> Software studio · Dehradun, India</div>
           <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="it">software</span> your<br /><span className="hl">business</span> runs on.</h1>
           <p className="cv-hero-sub" data-rv data-d="2">The core software enterprises run on — ERPs, internal systems and e-commerce. Heavily AI-assisted, owned end to end.</p>
           <div className="cv-hero-cta" data-rv data-d="3">
             <Link to="/contact" className="cv-btn light">Start a project →</Link>
             <a href="#work" className="cv-btn ghost-b">See the work</a>
           </div>
-        </div>
-
-        <div className="cv-hero-art" data-rv data-d="2">
-          <img src="/revamp/hero.webp" alt="Engraving of Minerva, goddess of wisdom, holding a glowing network sphere" />
         </div>
 
         <div className="cv-logos">
@@ -364,8 +376,25 @@ export default function Revamp() {
         </div>
       </section>
 
-      {/* STATEMENT + FIGURE */}
+      {/* DASHBOARD / IN PRODUCTION */}
       <section className="cv-sec" style={{ background: 'var(--paper-2)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+        <div className="cv-wrap">
+          <div className="cv-do-head">
+            <div>
+              <div className="cv-kick cv-label" data-rv>In production</div>
+              <h2 className="cv-h2" data-rv data-d="1">The software,<br /><span className="mut">running.</span></h2>
+            </div>
+            <p data-rv data-d="2">Dashboards, internal tools and platforms we've shipped — real software in daily use, not demos.</p>
+          </div>
+          <div className="cv-dash" data-rv>
+            <div className="cv-dash-bar"><div className="cv-dash-dots"><i /><i /><i /></div><span className="cv-dash-url">app.crestify.co</span></div>
+            <img className="cv-dash-img" src="/pms/dashboard.png" alt="A Crestify-built dashboard in production" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      {/* STATEMENT + FIGURE */}
+      <section className="cv-sec">
         <div className="cv-wrap cv-statement-grid">
           <div data-rv>
             <div className="cv-lead">Crestify</div>
