@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 /* ────────────────────────────────────────────────────────────────────────
@@ -183,19 +183,66 @@ const CSS = `
 .cv-card .cv-cd { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin-top: 12px; }
 @media (max-width: 760px) { .cv-cards { grid-template-columns: 1fr; } .cv-card { border-right: none; border-bottom: 1px solid var(--line); } .cv-card:last-child { border-bottom: none; } }
 
-/* work grid */
-.cv-work { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px,2vw,24px); }
-.cv-work-card { display: block; border: 1px solid var(--line); overflow: hidden; background: var(--paper); transition: transform 0.6s var(--ease), border-color 0.4s var(--ease); }
-.cv-work-card:hover { transform: translateY(-6px); border-color: var(--blue); }
-.cv-work-shot { aspect-ratio: 16/11; overflow: hidden; background: #d9d1b8; }
-.cv-work-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
-.cv-work-card:hover .cv-work-shot img { transform: scale(1.04); }
-.cv-work-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 18px 20px; border-top: 1px solid var(--line); }
-.cv-work-meta .wn { font-family: var(--serif); font-size: clamp(20px,2vw,25px); letter-spacing: -0.015em; }
-.cv-work-meta .ws { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-top: 5px; font-weight: 600; }
-.cv-work-meta .wr { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); white-space: nowrap; flex-shrink: 0; font-weight: 600; }
-@media (max-width: 860px) { .cv-work { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .cv-work { grid-template-columns: 1fr; } }
+/* work — folder stacks (filed by discipline) */
+.cv-wk { --wk-ink: #17171c; }
+.cv-wkstacks { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px,4vw,52px); perspective: 1600px; }
+.cv-wkcol .cv-wkcl { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.cv-wkcol .cv-wkcl .d { width: 9px; height: 9px; background: var(--accent); }
+.cv-wkcol .cv-wkcl b { font-weight: 800; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cv-wkcol .cv-wkcl .ct { margin-left: auto; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+.cv-wkstack { position: relative; height: 400px; transition: transform 0.5s var(--ease); }
+.cv-wkstack:hover { transform: translateY(-6px); }
+.cv-wkfolder { --d: calc(var(--n) - 1 - var(--i)); position: absolute; left: 0; right: 0; bottom: 0; height: 284px; cursor: pointer; z-index: var(--i); transform-origin: bottom center; transform: translateY(calc(var(--d) * -10px)) scale(calc(1 - var(--d) * 0.035)); transition: transform 0.6s var(--ease), box-shadow 0.45s ease; transition-delay: calc(var(--d) * 45ms); will-change: transform; }
+.cv-wkstack:hover .cv-wkfolder { transform: translateY(calc(var(--d) * -80px)) scale(1) rotate(calc(var(--d) * -0.4deg)); }
+.cv-wkstack:hover .cv-wkfolder:hover { transform: translateY(calc(var(--d) * -80px - 28px)) scale(1.035) rotate(0deg); z-index: 60; }
+.cv-wkfolder:hover .cv-wkcard { box-shadow: 0 26px 50px -18px rgba(15,15,60,0.45); }
+.cv-wkfolder:hover .cv-wktab { filter: brightness(1.08); }
+.cv-wktab { position: absolute; top: -20px; left: calc(14px + var(--i) * 78px); height: 22px; padding: 0 13px; display: flex; align-items: center; background: var(--accent); color: #fff; border: 1.5px solid var(--wk-ink); border-bottom: none; border-radius: 9px 9px 0 0; font-weight: 700; font-size: 10px; letter-spacing: 0.05em; white-space: nowrap; z-index: 2; transition: filter 0.3s; }
+.cv-wkcard { position: relative; height: 100%; background: var(--paper); border: 1.5px solid var(--wk-ink); box-shadow: 0 14px 26px -16px rgba(15,15,60,0.4); transition: box-shadow 0.45s ease; display: flex; flex-direction: column; overflow: hidden; }
+.cv-wkbar { background: var(--accent); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 9px 13px; font-weight: 800; }
+.cv-wkbar .nm { font-size: 14px; }
+.cv-wkbar .no { font-size: 9.5px; opacity: 0.85; letter-spacing: 0.14em; font-weight: 700; }
+.cv-wkphoto { position: relative; flex: 1; overflow: hidden; border-bottom: 1.5px solid var(--wk-ink); background: #d9d1b8; }
+.cv-wkphoto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.35) contrast(1.04); transition: transform 0.7s var(--ease); display: block; }
+.cv-wkfolder:hover .cv-wkphoto img { transform: scale(1.05); }
+.cv-wkphoto::after { content: ''; position: absolute; inset: 0; background: var(--accent); opacity: 0.13; mix-blend-mode: multiply; pointer-events: none; }
+.cv-wkchip { position: absolute; left: 11px; bottom: 11px; display: flex; align-items: baseline; gap: 6px; background: var(--wk-ink); color: var(--paper); padding: 6px 10px; }
+.cv-wkchip b { font-weight: 800; font-size: 15px; line-height: 1; }
+.cv-wkchip span { font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; font-weight: 600; }
+.cv-wkfoot { display: flex; justify-content: space-between; align-items: center; padding: 10px 13px; }
+.cv-wkfoot .ml { display: block; color: var(--ink-3); letter-spacing: 0.12em; font-size: 8px; margin-bottom: 2px; text-transform: uppercase; font-weight: 600; }
+.cv-wkfoot .cl { font-family: var(--serif); font-size: 15px; }
+.cv-wkfoot .op { color: var(--accent); font-weight: 800; font-size: 10.5px; letter-spacing: 0.04em; }
+
+.cv-wkscrim { position: fixed; inset: 0; background: rgba(15,15,60,0.5); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.35s; z-index: 900; }
+.cv-wkscrim.show { opacity: 1; pointer-events: auto; }
+.cv-wkcase { position: fixed; z-index: 901; left: 50%; top: 50%; width: min(660px,92vw); max-height: 90vh; overflow: auto; transform: translate(-50%,-48%) scale(0.96); opacity: 0; pointer-events: none; transition: transform 0.45s cubic-bezier(.34,1.56,.64,1), opacity 0.3s; background: var(--paper); border: 1.5px solid var(--wk-ink); box-shadow: 0 40px 80px -24px rgba(10,10,40,0.6); }
+.cv-wkcase.show { transform: translate(-50%,-50%) scale(1); opacity: 1; pointer-events: auto; }
+.cv-wkcase .xb { display: flex; justify-content: space-between; align-items: center; background: var(--accent); color: #fff; padding: 11px 16px; }
+.cv-wkcase .xb .t { font-weight: 800; font-size: 12px; letter-spacing: 0.06em; }
+.cv-wkcase .xc { cursor: pointer; border: 1px solid rgba(255,255,255,0.5); width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: none; color: #fff; font-size: 13px; }
+.cv-wkcase .ph { height: 200px; overflow: hidden; border-bottom: 1.5px solid var(--wk-ink); position: relative; background: #d9d1b8; }
+.cv-wkcase .ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.3) contrast(1.04); }
+.cv-wkcase .ph::after { content: ''; position: absolute; inset: 0; background: var(--accent); opacity: 0.1; mix-blend-mode: multiply; }
+.cv-wkcase .hd { padding: clamp(20px,3vw,30px); border-bottom: 1.5px solid var(--wk-ink); }
+.cv-wkcase .hd .ct { color: var(--accent); font-weight: 800; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+.cv-wkcase .hd h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px,5vw,46px); line-height: 0.98; letter-spacing: -0.02em; margin: 8px 0 14px; }
+.cv-wkcase .hd p { max-width: 52ch; color: var(--ink-2); line-height: 1.65; font-size: 15px; }
+.cv-wkcase .st { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--wk-ink); }
+.cv-wkcase .st .big { padding: clamp(18px,3vw,28px); border-right: 1.5px solid var(--wk-ink); background: var(--accent); color: #fff; }
+.cv-wkcase .st .big .ml { font-size: 10px; letter-spacing: 0.16em; opacity: 0.85; margin-bottom: 8px; text-transform: uppercase; }
+.cv-wkcase .st .big .mv { font-family: var(--serif); font-size: clamp(32px,6vw,54px); line-height: 0.9; letter-spacing: -0.02em; }
+.cv-wkcase .st .sc { padding: clamp(18px,3vw,28px); }
+.cv-wkcase .st .sc .ml { display: block; margin-bottom: 12px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.cv-wkcase .st .sc .row { display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: 13px; }
+.cv-wkcase .st .sc .row i { width: 12px; height: 12px; background: var(--accent); }
+.cv-wkcase .ft { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 12px; }
+.cv-wkcase .ft > div { padding: 13px 18px; border-right: 1px solid var(--line); }
+.cv-wkcase .ft > div:last-child { border-right: 0; }
+.cv-wkcase .ft .ml { display: block; color: var(--ink-3); letter-spacing: 0.12em; margin-bottom: 3px; font-size: 9px; text-transform: uppercase; font-weight: 600; }
+.cv-wkvisit { display: block; text-align: center; padding: 15px; background: var(--accent); color: #fff; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; text-decoration: none; }
+.cv-wkhint { margin-top: 30px; text-align: center; }
+@media (max-width: 860px) { .cv-wkstacks { grid-template-columns: 1fr; gap: 60px; } .cv-wkstack { height: 360px; } }
 
 /* team */
 .cv-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px,2vw,24px); }
@@ -306,14 +353,26 @@ const SCHEMATIC = (
   </svg>
 );
 
-const WORK = [
-  { nm: 'Eatops',        sector: 'Café ERP · Software',    res: 'Live',          img: '/eatops.png',          href: 'https://eatops.co' },
-  { nm: 'Mockzy',        sector: 'AI Product',             res: 'Live · Paying', img: '/mockzy.png',          to: '/work/mockzy' },
-  { nm: 'Giva',          sector: 'Jewellery · E-commerce', res: 'Multi-store · Live', img: '/giva-store.png', href: 'https://giva.co' },
-  { nm: "Haldiram's UK", sector: 'Retail · E-commerce',    res: 'Live',          img: '/haldiram-retail.jpg', href: 'https://myhaldirams.uk' },
-  { nm: 'Quickhunt',     sector: 'SaaS · Product',         res: 'Signups ↑',     img: '/quickhunt.png',       to: '/work/quickhunt' },
-  { nm: 'Galli',         sector: 'Streetwear · E-commerce', res: 'Live',         img: '/galli.png',           href: 'https://galli.co.in' },
+const CASES = {
+  nirakaar:  { cat: 'Branding & Design', name: 'NIRAKAAR', no: 'BD-01', img: '/nirakaar.png', client: 'Nirakaar', year: '2025', place: 'Identity', role: 'Brand identity', big: '+2.3×', bigL: 'Brand recall', scope: ['Logo & identity', 'Type system', 'Guidelines', 'Packaging'], blurb: 'A ground-up identity for a contemporary jewellery house — a mark, a modular type system and a guideline kit that scales from a ring tag to a storefront.' },
+  commontime:{ cat: 'Branding & Design', name: 'COMMON TIME', no: 'BD-02', img: '/commontime.png', client: 'Common Time', year: '2025', place: 'Remote', role: 'Naming + identity', big: '6 wks', bigL: 'Name to launch', scope: ['Naming', 'Identity', 'Web design', 'Launch kit'], blurb: 'Named the product, built the identity and shipped the launch system — one studio from blank page to live brand.' },
+  veda:      { cat: 'Branding & Design', name: 'VEDA', no: 'BD-03', img: '/veda.png', client: 'Veda', year: '2024', place: 'Jewellery', role: 'Brand + web', big: 'Rebrand', bigL: 'Full identity', scope: ['Identity', 'Web design', 'Packaging', 'Social'], blurb: 'A full rebrand for a jewellery label — a refined identity, a new storefront and a packaging system carried across every touchpoint.' },
+
+  giva:      { cat: 'E-commerce', name: 'GIVA', no: 'EC-01', img: '/giva-store.png', client: 'Giva', year: '2025', place: 'Shopify', role: 'Store build', big: '+41%', bigL: 'Conversion', href: 'https://giva.co', scope: ['Theme build', 'PDP system', 'Checkout', 'Speed'], blurb: 'A high-performing jewellery store — a custom PDP system, a faster checkout and a rebuilt front end that lifted conversion 41%.' },
+  haldirams: { cat: 'E-commerce', name: "HALDIRAM'S UK", no: 'EC-02', img: '/haldiram-retail.jpg', client: "Haldiram's", year: '2025', place: 'United Kingdom', role: 'Store build', big: 'Live', bigL: 'UK storefront', href: 'https://myhaldirams.uk', scope: ['Store build', 'Catalog', 'Checkout', 'Launch'], blurb: 'The UK storefront for an iconic food brand — a full commerce build, catalog and checkout, shipped and live.' },
+  galli:     { cat: 'E-commerce', name: 'GALLI', no: 'EC-03', img: '/galli.png', client: 'Galli', year: '2024', place: 'Streetwear', role: 'Store build', big: 'Live', bigL: 'D2C store', href: 'https://galli.co.in', scope: ['Design', 'Build', 'Drops', 'Email'], blurb: 'A direct-to-consumer streetwear store built to move drops — designed, built and tuned for release-day traffic.' },
+
+  eatops:    { cat: 'Software', name: 'EATOPS', no: 'SW-01', img: '/eatops.png', client: 'Eatops', year: '2025', place: 'Web app', role: 'Platform', big: '+38%', bigL: 'Ops efficiency', href: 'https://eatops.co', scope: ['Dashboards', 'Inventory', 'Automations', 'AI reports'], blurb: 'An operations platform restaurants actually run on — live dashboards, inventory, automations and AI-written reports.' },
+  mockzy:    { cat: 'Software', name: 'MOCKZY', no: 'SW-02', img: '/mockzy.png', client: 'Mockzy', year: '2024', place: 'Web app', role: 'SaaS', big: '1.2s', bigL: 'Render time', to: '/work/mockzy', scope: ['Editor', 'Render pipeline', 'Billing', 'Exports'], blurb: 'A browser mockup engine with a fast render pipeline and a full editor — from upload to export in a tab.' },
+  quickhunt: { cat: 'Software', name: 'QUICKHUNT', no: 'SW-03', img: '/quickhunt.png', client: 'Quickhunt', year: '2025', place: 'SaaS', role: 'Product', big: 'Signups ↑', bigL: 'Growth', to: '/work/quickhunt', scope: ['Product', 'Onboarding', 'Dashboard', 'Billing'], blurb: 'A product built to convert — a sharper onboarding, a cleaner dashboard and a billing flow that lifted signups.' },
+};
+
+const WORK_CATS = [
+  { key: 'brand', label: 'Branding & Design', accent: '#E4572E', items: ['nirakaar', 'commontime', 'veda'] },
+  { key: 'ecom',  label: 'E-commerce',        accent: '#1F8A4C', items: ['giva', 'haldirams', 'galli'] },
+  { key: 'soft',  label: 'Software',          accent: '#2B2BE6', items: ['eatops', 'mockzy', 'quickhunt'] },
 ];
+WORK_CATS.forEach(c => c.items.forEach(id => { CASES[id].accent = c.accent; }));
 
 const TEAM = [
   { nm: 'Sarthak Tiwari',  rl: 'Founder · Your prime POC', img: '/sarthak .jpeg' },
@@ -324,6 +383,7 @@ const TEAM = [
 
 export default function Revamp() {
   const rootRef = useRef(null);
+  const [openCase, setOpenCase] = useState(null);
 
   useEffect(() => {
     const els = rootRef.current?.querySelectorAll('[data-rv]') || [];
@@ -333,6 +393,14 @@ export default function Revamp() {
     els.forEach(el => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') setOpenCase(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const cs = openCase ? CASES[openCase] : null;
 
   return (
     <div className="cv" ref={rootRef}>
@@ -464,32 +532,72 @@ export default function Revamp() {
         </div>
       </section>
 
-      {/* WORK */}
-      <section className="cv-sec" id="work">
+      {/* WORK — folder stacks */}
+      <section className="cv-sec cv-wk" id="work">
         <div className="cv-wrap">
           <div className="cv-do-head">
             <div>
-              <div className="cv-kick cv-label" data-rv>Selected work</div>
-              <h2 className="cv-h2" data-rv data-d="1">Built. Shipped.<br /><span className="mut">Still live.</span></h2>
+              <div className="cv-kick cv-label" data-rv>Selected work · filed by discipline</div>
+              <h2 className="cv-h2" data-rv data-d="1">Open a drawer,<br /><span className="mut">pull a file.</span></h2>
             </div>
-            <p data-rv data-d="2">A studio is only as good as what it ships. A selection of products and platforms we own end to end — click any to visit it live.</p>
+            <p data-rv data-d="2">Everything we ship, filed into three drawers. Hover a stack to fan it open, then pull any file to read the case study.</p>
           </div>
-          <div className="cv-work">
-            {WORK.map((p, i) => {
-              const inner = (
-                <>
-                  <div className="cv-work-shot"><img src={p.img} alt={`${p.nm} — ${p.sector}`} loading="lazy" /></div>
-                  <div className="cv-work-meta">
-                    <div><div className="wn">{p.nm}</div><div className="ws">{p.sector}</div></div>
-                    <div className="wr">{p.res}</div>
-                  </div>
-                </>
-              );
-              return p.to
-                ? <Link className="cv-work-card" to={p.to} key={p.nm} data-rv data-d={(i % 3) + 1}>{inner}</Link>
-                : <a className="cv-work-card" href={p.href} target="_blank" rel="noopener noreferrer" key={p.nm} data-rv data-d={(i % 3) + 1}>{inner}</a>;
-            })}
+
+          <div className="cv-wkstacks">
+            {WORK_CATS.map(cat => (
+              <div className="cv-wkcol" key={cat.key} style={{ '--accent': cat.accent }} data-rv>
+                <div className="cv-wkcl"><span className="d" /><b>{cat.label}</b><span className="ct">{cat.items.length} files</span></div>
+                <div className="cv-wkstack" style={{ '--n': cat.items.length }}>
+                  {cat.items.map((id, i) => {
+                    const d = CASES[id];
+                    return (
+                      <div className="cv-wkfolder" key={id} style={{ '--i': i, '--accent': cat.accent }} onClick={() => setOpenCase(id)}>
+                        <div className="cv-wktab">{d.name}</div>
+                        <div className="cv-wkcard">
+                          <div className="cv-wkbar"><span className="nm">{d.name}</span><span className="no">{d.no}</span></div>
+                          <div className="cv-wkphoto">
+                            <img src={d.img} alt={d.name} loading="lazy" />
+                            <span className="cv-wkchip"><b>{d.big}</b><span>{d.bigL}</span></span>
+                          </div>
+                          <div className="cv-wkfoot">
+                            <div><span className="ml">Client · {d.year}</span><span className="cl">{d.client}</span></div>
+                            <span className="op">OPEN →</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
+
+          <p className="cv-wkhint cv-label" data-rv>Hover a stack → it fans · click a file → case study</p>
+        </div>
+
+        <div className={`cv-wkscrim${openCase ? ' show' : ''}`} onClick={() => setOpenCase(null)} aria-hidden />
+        <div className={`cv-wkcase${openCase ? ' show' : ''}`} role="dialog" aria-modal="true" style={cs ? { '--accent': cs.accent } : undefined}>
+          {cs && (
+            <>
+              <div className="xb"><span className="t">{cs.no} · {cs.name}</span><button className="xc" aria-label="Close" onClick={() => setOpenCase(null)}>✕</button></div>
+              <div className="ph"><img src={cs.img} alt={cs.name} /></div>
+              <div className="hd"><span className="ct">{cs.cat}</span><h3>{cs.name}</h3><p>{cs.blurb}</p></div>
+              <div className="st">
+                <div className="big"><div className="ml">{cs.bigL}</div><div className="mv">{cs.big}</div></div>
+                <div className="sc"><span className="ml">Scope</span>{cs.scope.map(s => <div className="row" key={s}><i />{s}</div>)}</div>
+              </div>
+              <div className="ft">
+                <div><span className="ml">Client</span>{cs.client}</div>
+                <div><span className="ml">Role</span>{cs.role}</div>
+                <div><span className="ml">Year · Place</span>{cs.year} · {cs.place}</div>
+              </div>
+              {cs.href
+                ? <a className="cv-wkvisit" href={cs.href} target="_blank" rel="noopener noreferrer">Visit {cs.name} →</a>
+                : cs.to
+                ? <Link className="cv-wkvisit" to={cs.to}>View the case study →</Link>
+                : null}
+            </>
+          )}
         </div>
       </section>
 
