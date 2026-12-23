@@ -31,7 +31,9 @@ const CSS = `
   --maxw:      1320px;
   --ease:      cubic-bezier(0.22, 1, 0.36, 1);
 
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(21,21,90,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(21,21,90,0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px; line-height: 1.55;
@@ -59,7 +61,7 @@ const CSS = `
     radial-gradient(ellipse 80% 60% at 50% 0%, var(--blue) 0%, var(--blue-deep) 42%, var(--blue-900) 100%);
   color: var(--on-blue); overflow: hidden; }
 .cv-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(241,233,211,0.09) 1px, transparent 1px); background-size: 26px 26px; z-index: 1; }
+  background-image: linear-gradient(rgba(241,233,211,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(241,233,211,0.07) 1px, transparent 1px); background-size: 46px 46px; z-index: 1; }
 .cv-hero > * { position: relative; z-index: 3; }
 .cv-hero-bg { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .cv-hero-bg img { width: 100%; height: 100%; object-fit: contain; object-position: center 58%;
@@ -140,9 +142,16 @@ const CSS = `
 .cv-svc-list { border-top: 1px solid var(--line); }
 .cv-do-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px,5vw,64px); align-items: end; margin-bottom: clamp(40px,6vw,72px); }
 .cv-do-head p { font-size: 15px; color: var(--ink-2); line-height: 1.7; max-width: 46ch; }
-.cv-svc-row { display: grid; grid-template-columns: 64px 1fr 1.15fr; gap: clamp(16px,3vw,48px); align-items: baseline; padding: clamp(24px,3vw,38px) 0; border-bottom: 1px solid var(--line); transition: padding-left 0.4s var(--ease), background 0.4s var(--ease); }
+.cv-svc-row { display: grid; grid-template-columns: 58px 1fr 1.15fr; gap: clamp(16px,3vw,48px); align-items: baseline; padding: clamp(24px,3vw,38px) 0; border-bottom: 1px solid var(--line); transition: padding-left 0.4s var(--ease), background 0.4s var(--ease); }
 .cv-svc-row:hover { padding-left: 14px; background: linear-gradient(to right, var(--paper-2), transparent 70%); }
-.cv-svc-n b { color: var(--blue); font-weight: 600; }
+.cv-svc-ic { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.cv-svc-ic .cv-svc-num { color: var(--blue); font-weight: 700; }
+.cv-ic { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: var(--blue); background: var(--paper); flex-shrink: 0; position: relative; }
+.cv-ic svg { width: 22px; height: 22px; }
+.cv-ic::before, .cv-ic::after { content: ''; position: absolute; width: 5px; height: 5px; border: 1px solid var(--blue); opacity: 0.4; }
+.cv-ic::before { top: 3px; left: 3px; border-right: none; border-bottom: none; }
+.cv-ic::after { bottom: 3px; right: 3px; border-left: none; border-top: none; }
+.cv-card .cv-ic { margin-bottom: 14px; }
 .cv-svc-t { font-family: var(--serif); font-size: clamp(23px,2.8vw,36px); letter-spacing: -0.02em; line-height: 1.05; }
 .cv-svc-d { font-size: 15px; color: var(--ink-2); line-height: 1.65; max-width: 48ch; }
 @media (max-width: 760px) { .cv-do-head { grid-template-columns: 1fr; } .cv-svc-row { grid-template-columns: 1fr; gap: 8px; } }
@@ -192,7 +201,7 @@ const CSS = `
 
 /* CTA band (blue) */
 .cv-cta { background: var(--blue); color: var(--on-blue); position: relative; overflow: hidden; }
-.cv-cta::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(241,233,211,0.1) 1px, transparent 1px); background-size: 26px 26px; }
+.cv-cta::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(241,233,211,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(241,233,211,0.08) 1px, transparent 1px); background-size: 46px 46px; }
 .cv-cta > * { position: relative; }
 .cv-cta-h { font-family: var(--serif); font-weight: 400; font-size: clamp(38px,6vw,86px); line-height: 0.98; letter-spacing: -0.035em; max-width: 16ch; }
 .cv-cta-h .it { font-style: italic; color: var(--on-blue-2); }
@@ -232,18 +241,33 @@ const STATS = [
 ];
 
 const SERVICES = [
-  { n: '01', t: 'ERP & Core Software',        d: "The core software an enterprise runs on — built from scratch or modernising what's already there, with AI woven through it." },
-  { n: '02', t: 'Internal Tools on Your ERP', d: 'Dashboards, automations and internal systems layered on top of traditional ERPs like Marg, Tally and SAP.' },
-  { n: '03', t: 'Mobile & Web Applications',  d: 'Customer-facing apps and platforms — mobile and web — built for real usage, reliability and scale.' },
-  { n: '04', t: 'E-commerce',                 d: 'High-performing stores and commerce systems for brands that sell — Shopify and fully custom builds.' },
-  { n: '05', t: 'Applied AI & Workflows',     d: 'AI features, agents and automations in production — plus the AI-assisted workflows that let us ship faster.' },
+  { n: '01', ic: 'erp',    t: 'ERP & Core Software',        d: "The core software an enterprise runs on — built from scratch or modernising what's already there, with AI woven through it." },
+  { n: '02', ic: 'tools',  t: 'Internal Tools on Your ERP', d: 'Dashboards, automations and internal systems layered on top of traditional ERPs like Marg, Tally and SAP.' },
+  { n: '03', ic: 'mobile', t: 'Mobile & Web Applications',  d: 'Customer-facing apps and platforms — mobile and web — built for real usage, reliability and scale.' },
+  { n: '04', ic: 'ecom',   t: 'E-commerce',                 d: 'High-performing stores and commerce systems for brands that sell — Shopify and fully custom builds.' },
+  { n: '05', ic: 'ai',     t: 'Applied AI & Workflows',     d: 'AI features, agents and automations in production — plus the AI-assisted workflows that let us ship faster.' },
 ];
 
 const AI_POINTS = [
-  { k: '↳ Delivery',   t: 'AI-assisted', d: 'Workflows that compress months of build into weeks — without giving up craft.' },
-  { k: '↳ Product',    t: 'AI inside',   d: 'Agents, copilots and AI features built into the software we ship.' },
-  { k: '↳ Operations', t: 'Automated',   d: 'The busywork runs itself — quietly, reliably, at scale.' },
+  { k: 'Delivery',   ic: 'bolt', t: 'AI-assisted', d: 'Workflows that compress months of build into weeks — without giving up craft.' },
+  { k: 'Product',    ic: 'chip', t: 'AI inside',   d: 'Agents, copilots and AI features built into the software we ship.' },
+  { k: 'Operations', ic: 'loop', t: 'Automated',   d: 'The busywork runs itself — quietly, reliably, at scale.' },
 ];
+
+/* small clean blueprint line icons */
+const SVG = (kids) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{kids}</svg>
+);
+const ICONS = {
+  erp:    SVG(<><rect x="4" y="3.5" width="16" height="6" rx="1" /><rect x="4" y="14.5" width="16" height="6" rx="1" /><path d="M7.5 6.5h.01M7.5 17.5h.01" /></>),
+  tools:  SVG(<><path d="M12 3 3 8l9 5 9-5-9-5Z" /><path d="M3.5 13 12 18l8.5-5" /></>),
+  mobile: SVG(<><rect x="2.5" y="4" width="12.5" height="10" rx="1" /><rect x="15" y="8.5" width="6.5" height="11.5" rx="1" /><path d="M18.2 17.5h.01" /></>),
+  ecom:   SVG(<><path d="M6 8h12l-1 11.5H7L6 8Z" /><path d="M9 8a3 3 0 0 1 6 0" /></>),
+  ai:     SVG(<><circle cx="12" cy="12" r="2.4" /><circle cx="5" cy="5.5" r="1.4" /><circle cx="19" cy="5.5" r="1.4" /><circle cx="5" cy="18.5" r="1.4" /><circle cx="19" cy="18.5" r="1.4" /><path d="M6.2 6.6 10 10.3M17.8 6.6 14 10.3M6.2 17.4 10 13.7M17.8 17.4 14 13.7" /></>),
+  bolt:   SVG(<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z" />),
+  chip:   SVG(<><rect x="7" y="7" width="10" height="10" rx="1" /><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /></>),
+  loop:   SVG(<><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8" /><path d="M20 3.5V8h-4.5" /><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16" /><path d="M4 20.5V16h4.5" /></>),
+};
 
 const WORK = [
   { nm: 'Eatops',        sector: 'Café ERP · Software',    res: 'Live',          img: '/eatops.png',          href: 'https://eatops.co' },
@@ -345,7 +369,10 @@ export default function Revamp() {
           <div className="cv-svc-list">
             {SERVICES.map(s => (
               <div className="cv-svc-row" key={s.n} data-rv>
-                <div className="cv-svc-n cv-label"><b>{s.n}</b></div>
+                <div className="cv-svc-ic">
+                  <span className="cv-ic">{ICONS[s.ic]}</span>
+                  <span className="cv-svc-num cv-label">{s.n}</span>
+                </div>
                 <div className="cv-svc-t">{s.t}</div>
                 <div className="cv-svc-d">{s.d}</div>
               </div>
@@ -367,6 +394,7 @@ export default function Revamp() {
           <div className="cv-cards" data-rv>
             {AI_POINTS.map(p => (
               <div className="cv-card" key={p.t}>
+                <span className="cv-ic">{ICONS[p.ic]}</span>
                 <div className="cv-cn cv-label">{p.k}</div>
                 <div className="cv-ct">{p.t}</div>
                 <div className="cv-cd">{p.d}</div>
