@@ -250,7 +250,8 @@ const SERVICES = [
   { n: '02', ic: 'tools',  t: 'Internal Tools on Your ERP', d: 'Dashboards, automations and internal systems layered on top of traditional ERPs like Marg, Tally and SAP.' },
   { n: '03', ic: 'mobile', t: 'Mobile & Web Applications',  d: 'Customer-facing apps and platforms — mobile and web — built for real usage, reliability and scale.' },
   { n: '04', ic: 'ecom',   t: 'E-commerce',                 d: 'High-performing stores and commerce systems for brands that sell — Shopify and fully custom builds.' },
-  { n: '05', ic: 'ai',     t: 'Applied AI & Workflows',     d: 'AI features, agents and automations in production — plus the AI-assisted workflows that let us ship faster.' },
+  { n: '05', ic: 'brand',  t: 'Branding & Brand Management', d: 'Identity, positioning and the full visual system — then we run your brand across your whole digital footprint, end to end.' },
+  { n: '06', ic: 'ai',     t: 'Applied AI & Workflows',     d: 'AI features, agents and automations in production — plus the AI-assisted workflows that let us ship faster.' },
 ];
 
 const AI_POINTS = [
@@ -268,6 +269,7 @@ const ICONS = {
   tools:  SVG(<><path d="M12 3 3 8l9 5 9-5-9-5Z" /><path d="M3.5 13 12 18l8.5-5" /></>),
   mobile: SVG(<><rect x="2.5" y="4" width="12.5" height="10" rx="1" /><rect x="15" y="8.5" width="6.5" height="11.5" rx="1" /><path d="M18.2 17.5h.01" /></>),
   ecom:   SVG(<><path d="M6 8h12l-1 11.5H7L6 8Z" /><path d="M9 8a3 3 0 0 1 6 0" /></>),
+  brand:  SVG(<><circle cx="12" cy="4.4" r="1.4" /><path d="M11.3 5.6 6.5 19.5M12.7 5.6 17.5 19.5" /><path d="M9 13.5h6" /></>),
   ai:     SVG(<><circle cx="12" cy="12" r="2.4" /><circle cx="5" cy="5.5" r="1.4" /><circle cx="19" cy="5.5" r="1.4" /><circle cx="5" cy="18.5" r="1.4" /><circle cx="19" cy="18.5" r="1.4" /><path d="M6.2 6.6 10 10.3M17.8 6.6 14 10.3M6.2 17.4 10 13.7M17.8 17.4 14 13.7" /></>),
   bolt:   SVG(<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z" />),
   chip:   SVG(<><rect x="7" y="7" width="10" height="10" rx="1" /><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /></>),
@@ -346,7 +348,7 @@ export default function Revamp() {
         <div className="cv-hero-main">
           <div className="cv-badge" data-rv><span className="chip">AI-first</span> Software studio · Dehradun, India</div>
           <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="it">software</span> your<br /><span className="hl">business</span> runs on.</h1>
-          <p className="cv-hero-sub" data-rv data-d="2">The core software enterprises run on — ERPs, internal systems and e-commerce. Heavily AI-assisted, owned end to end.</p>
+          <p className="cv-hero-sub" data-rv data-d="2">The software an enterprise runs on — ERPs, internal systems and e-commerce — plus the branding and brand management behind it. We take full part of your digital footprint, AI-first.</p>
           <div className="cv-hero-cta" data-rv data-d="3">
             <Link to="/contact" className="cv-btn light">Start a project →</Link>
             <a href="#work" className="cv-btn ghost-b">See the work</a>
@@ -381,7 +383,7 @@ export default function Revamp() {
       {/* STATEMENT */}
       <section className="cv-sec cv-statement" style={{ paddingTop: 0 }}>
         <div className="cv-wrap">
-          <p className="big" data-rv>One studio for the <span className="bl">core software</span>, the internal tools and the <span className="bl">e-commerce</span> an enterprise runs on.</p>
+          <p className="big" data-rv>One studio for the <span className="bl">software</span>, the <span className="bl">commerce</span> and the <span className="bl">brand</span> — we take full part of your digital footprint.</p>
         </div>
       </section>
 
@@ -390,10 +392,10 @@ export default function Revamp() {
         <div className="cv-wrap">
           <div className="cv-do-head">
             <div>
-              <div className="cv-kick cv-label" data-rv>What we build</div>
-              <h2 className="cv-h2" data-rv data-d="1">Core software,<br />and <span className="mut">commerce.</span></h2>
+              <div className="cv-kick cv-label" data-rv>What we do</div>
+              <h2 className="cv-h2" data-rv data-d="1">Software, commerce,<br />and <span className="mut">brand.</span></h2>
             </div>
-            <p data-rv data-d="2">Two things we're great at: the core software an enterprise runs on — ERPs, internal systems and apps — and the e-commerce that sells. Both, AI-first.</p>
+            <p data-rv data-d="2">From the core software an enterprise runs on to the e-commerce that sells and the branding that carries it — we take full part of your digital footprint, AI-first.</p>
           </div>
           <div className="cv-svc-list">
             {SERVICES.map(s => (
