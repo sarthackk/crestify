@@ -242,6 +242,13 @@ const CSS = `
 .cv-wkcase .ft .ml { display: block; color: var(--ink-3); letter-spacing: 0.12em; margin-bottom: 3px; font-size: 9px; text-transform: uppercase; font-weight: 600; }
 .cv-wkvisit { display: block; text-align: center; padding: 15px; background: var(--accent); color: #fff; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; text-decoration: none; }
 .cv-wkhint { margin-top: 30px; text-align: center; }
+.cv-wkmarq { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; margin-bottom: clamp(44px,6vw,80px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.cv-wkmarq .cv-wktrack { display: flex; width: max-content; animation: cv-wkmarq 46s linear infinite; }
+.cv-wkmarq:hover .cv-wktrack { animation-play-state: paused; }
+.cv-wkmarq .cv-wklogo { flex: 0 0 auto; width: 150px; height: 58px; margin: 0 8px; background: #fff; border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 10px 18px; }
+.cv-wkmarq .cv-wklogo img { max-height: 30px; max-width: 110px; width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.6; }
+@keyframes cv-wkmarq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cv-wkmarq .cv-wktrack { animation: none; } }
 @media (max-width: 860px) { .cv-wkstacks { grid-template-columns: 1fr; gap: 60px; } .cv-wkstack { height: 360px; } }
 
 /* team */
@@ -373,6 +380,14 @@ const WORK_CATS = [
   { key: 'soft',  label: 'Software',          accent: '#2B2BE6', items: ['eatops', 'mockzy', 'quickhunt'] },
 ];
 WORK_CATS.forEach(c => c.items.forEach(id => { CASES[id].accent = c.accent; }));
+
+const LOGOS = [
+  'quickhunt.png', 'giva.png', 'veda-jewel.png', 'james-aston.png', 'haldirams.webp', 'commontime.jpg',
+  'cafoco-logo-purple-on-transparent.png', 'dotty.png', 'ethartics.png', 'fabnor.png',
+  'gloat-logo-single-01-1-png.png', 'house-of-pratap.png', 'khaabka-logo-transparent-cmyk-sqaure-1.png',
+  'melfi.png', 'nbc-1.png', 'olivia-new-logo512x512-3.png', 'prep-nest.png', 'underated-logo-1.png',
+  'wink-condoms-1207114599-1.png', 'link-dignity-full-color-200x-png.png',
+];
 
 const TEAM = [
   { nm: 'Sarthak Tiwari',  rl: 'Founder · Your prime POC', img: '/sarthak .jpeg' },
@@ -534,6 +549,13 @@ export default function Revamp() {
 
       {/* WORK — folder stacks */}
       <section className="cv-sec cv-wk" id="work">
+        <div className="cv-wkmarq" data-rv aria-hidden>
+          <div className="cv-wktrack">
+            {[...LOGOS, ...LOGOS].map((file, i) => (
+              <div className="cv-wklogo" key={`${file}-${i}`}><img src={`/brand-logos/${file}`} alt="" loading="lazy" /></div>
+            ))}
+          </div>
+        </div>
         <div className="cv-wrap">
           <div className="cv-do-head">
             <div>
