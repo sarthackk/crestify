@@ -128,9 +128,14 @@ const CSS = `
 
 /* stats (Bemark-style) */
 .cv-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
-.cv-stat .sl { color: var(--ink-2); display: inline-flex; align-items: center; gap: 7px; margin-bottom: 16px; }
+.cv-stat .sl { color: var(--ink-2); display: flex; width: fit-content; align-items: center; gap: 7px; margin-bottom: 16px; }
 .cv-stat .sl::after { content: '→'; color: var(--blue); }
 .cv-stat .sn { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.4vw, 94px); line-height: 0.88; letter-spacing: -0.035em; color: var(--blue); }
+.cv-stat .sn-wrap { display: inline-block; }
+.cv-stat .cv-dim { position: relative; height: 1px; background: rgba(43,43,230,0.34); margin-top: 15px; }
+.cv-stat .cv-dim::before, .cv-stat .cv-dim::after { content: ''; position: absolute; top: -4px; width: 1px; height: 9px; background: rgba(43,43,230,0.34); }
+.cv-stat .cv-dim::before { left: 0; }
+.cv-stat .cv-dim::after { right: 0; }
 @media (max-width: 680px) { .cv-stats { grid-template-columns: 1fr 1fr; gap: 40px 24px; } }
 
 /* big statement */
@@ -363,7 +368,10 @@ export default function Revamp() {
             {STATS.map((s, i) => (
               <div className="cv-stat" key={s.l} data-rv data-d={(i % 4) + 1}>
                 <div className="sl cv-label">{s.l}</div>
-                <div className="sn">{s.n}</div>
+                <div className="sn-wrap">
+                  <div className="sn">{s.n}</div>
+                  <div className="cv-dim" aria-hidden />
+                </div>
               </div>
             ))}
           </div>
