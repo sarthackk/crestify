@@ -63,9 +63,9 @@ const CSS = `
 .cv-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(rgba(241,233,211,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(241,233,211,0.07) 1px, transparent 1px); background-size: 46px 46px; z-index: 1; }
 .cv-hero > * { position: relative; z-index: 3; }
-.cv-hero-bg { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.cv-hero-bg img { width: 100%; height: 100%; object-fit: contain; object-position: center 58%;
-  filter: invert(1) brightness(1.3) sepia(1) saturate(0.4) hue-rotate(190deg); mix-blend-mode: screen; opacity: 0.3; }
+.cv-schem { width: 100%; max-width: 740px; margin: clamp(34px, 5vw, 60px) auto 0; color: var(--on-blue-2); }
+.cv-schem svg { width: 100%; height: auto; display: block; }
+.cv-schem text { fill: var(--on-blue-2); stroke: none; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .cv-nav-pill { display: inline-flex; align-items: center; gap: 2px; background: rgba(241,233,211,0.07); border: 1px solid var(--line-b); border-radius: 999px; padding: 5px; }
 .cv-nav-pill a { font-size: 14px; color: var(--on-blue-2); padding: 7px 16px; border-radius: 999px; transition: color 0.3s var(--ease), background 0.3s var(--ease); }
 .cv-nav-pill a:hover { color: var(--on-blue); background: rgba(241,233,211,0.08); }
@@ -269,6 +269,30 @@ const ICONS = {
   loop:   SVG(<><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8" /><path d="M20 3.5V8h-4.5" /><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16" /><path d="M4 20.5V16h4.5" /></>),
 };
 
+/* hero blueprint schematic — the system we build, drawn as a plan */
+const SCHEMATIC = (
+  <svg viewBox="0 0 680 290" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M165 140 H232 V70 H290" opacity="0.65" />
+    <path d="M165 140 H232 V210 H290" opacity="0.65" />
+    <path d="M430 70 H498 V140 H555" opacity="0.65" />
+    <path d="M430 210 H498 V140 H555" opacity="0.65" />
+    <circle cx="232" cy="140" r="3" fill="currentColor" stroke="none" />
+    <circle cx="498" cy="140" r="3" fill="currentColor" stroke="none" />
+    <rect x="45" y="110" width="120" height="60" rx="6" />
+    <rect x="290" y="40" width="140" height="60" rx="6" />
+    <rect x="290" y="180" width="140" height="60" rx="6" />
+    <rect x="555" y="110" width="120" height="60" rx="6" />
+    <text x="105" y="145" textAnchor="middle">ERP</text>
+    <text x="360" y="75" textAnchor="middle">Tools</text>
+    <text x="360" y="215" textAnchor="middle">Apps</text>
+    <text x="615" y="145" textAnchor="middle">AI</text>
+    <path d="M45 272 H675 M45 267 V277 M675 267 V277" opacity="0.4" />
+    <text x="360" y="264" textAnchor="middle" opacity="0.7">End to end</text>
+    <path d="M14 14 h14 M14 14 v14" opacity="0.5" />
+    <path d="M666 276 h-14 M666 276 v-14" opacity="0.5" />
+  </svg>
+);
+
 const WORK = [
   { nm: 'Eatops',        sector: 'Café ERP · Software',    res: 'Live',          img: '/eatops.png',          href: 'https://eatops.co' },
   { nm: 'Mockzy',        sector: 'AI Product',             res: 'Live · Paying', img: '/mockzy.png',          to: '/work/mockzy' },
@@ -314,10 +338,6 @@ export default function Revamp() {
           <Link to="/contact" className="cv-btn light">Start a project</Link>
         </nav>
 
-        <div className="cv-hero-bg" aria-hidden>
-          <img src="/revamp/hero.webp" alt="" />
-        </div>
-
         <div className="cv-hero-main">
           <div className="cv-badge" data-rv><span className="chip">AI-first</span> Software studio · Dehradun, India</div>
           <h1 className="cv-h1" data-rv data-d="1">We build the<br /><span className="it">software</span> your<br /><span className="hl">business</span> runs on.</h1>
@@ -326,6 +346,7 @@ export default function Revamp() {
             <Link to="/contact" className="cv-btn light">Start a project →</Link>
             <a href="#work" className="cv-btn ghost-b">See the work</a>
           </div>
+          <div className="cv-schem" data-rv data-d="3" aria-hidden>{SCHEMATIC}</div>
         </div>
 
         <div className="cv-logos">
@@ -417,20 +438,6 @@ export default function Revamp() {
           <div className="cv-dash" data-rv>
             <div className="cv-dash-bar"><div className="cv-dash-dots"><i /><i /><i /></div><span className="cv-dash-url">app.crestify.co</span></div>
             <img className="cv-dash-img" src="/pms/dashboard.png" alt="A Crestify-built dashboard in production" loading="lazy" />
-          </div>
-        </div>
-      </section>
-
-      {/* STATEMENT + FIGURE */}
-      <section className="cv-sec">
-        <div className="cv-wrap cv-statement-grid">
-          <div data-rv>
-            <div className="cv-lead">Crestify</div>
-            <p className="cv-ssent">is an <span className="bl">AI-first</span> software studio bringing traditional businesses into the modern, <span className="bl">AI-driven</span> era.</p>
-          </div>
-          <div className="cv-fig" data-rv data-d="1">
-            <div className="blk" />
-            <img src="/revamp/figure.webp" alt="Engraving of Minerva standing with a dashboard tablet and an owl" />
           </div>
         </div>
       </section>
